@@ -561,6 +561,30 @@ export const endpoints: Endpoint[] = [
     ]
   },
   {
+    "name": "baidu_search",
+    "path": "/search/baidu",
+    "group": "search_engines",
+    "title": "Baidu Search API",
+    "description": "Baidu web results for a query with title, link, snippet and source, plus related searches. Costs 20 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). One page of up to 10 results; there is no next page. Baidu ads appear among the results.",
+    "credits": 20,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Search words, up to 300 characters.",
+        "maxLength": 300,
+        "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f]+$"
+      },
+      {
+        "name": "num",
+        "required": false,
+        "description": "Results to return, 1 to 10. Defaults to 10.",
+        "maxLength": null,
+        "pattern": null
+      }
+    ]
+  },
+  {
     "name": "bluesky_post",
     "path": "/bluesky/post",
     "group": "bluesky",
@@ -770,7 +794,7 @@ export const endpoints: Endpoint[] = [
     "path": "/social-profiles/emails",
     "group": "creator_emails",
     "title": "Creator Emails API",
-    "description": "Public contact emails for a creator, found from a handle: the profile's own text and links, the link-in-bio pages it points to and the homepages of the websites linked there, each email with the place it came from. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The search has a 25 second budget. When it runs out after the profile loaded, you get the emails found so far with a warning and partial: true; a profile that does not load in time is a 502 UPSTREAM_ERROR, which is not charged. An empty emails list is a normal answer (many creators publish none) and is still charged 10 credits. pages_checked counts the link-in-bio pages and websites that were read. Twitter reads need a scraper account on our side, so the answer can be a 502 UPSTREAM_ERROR when none is available; that answer is never charged.",
+    "description": "Public contact emails for a creator, found from a handle: the profile's own text and links, the link-in-bio pages it points to and the homepages of the websites linked there, each email with the place it came from. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The search has a 25 second budget. When it runs out after the profile loaded, you get the emails found so far with a warning and partial: true; a profile that does not load in time is a 502 UPSTREAM_ERROR, which is not charged. An empty emails list is a normal answer (many creators publish none) and is still charged 10 credits. pages_checked counts the link-in-bio pages and websites that were read or no longer exist, pages_failed those that could not be read. When no address was found and none of the creator's websites could be read, the call fails and is not charged. Twitter reads need a scraper account on our side, so the answer can be a 502 UPSTREAM_ERROR when none is available; that answer is never charged.",
     "credits": 10,
     "params": [
       {
@@ -819,6 +843,82 @@ export const endpoints: Endpoint[] = [
         "required": true,
         "description": "Domain name. Enter a domain such as example.com. Links are cleaned up for you.",
         "maxLength": 300,
+        "pattern": null
+      }
+    ]
+  },
+  {
+    "name": "duckduckgo_news",
+    "path": "/search/duckduckgo/news",
+    "group": "search_engines",
+    "title": "DuckDuckGo News API",
+    "description": "DuckDuckGo News results for a query, about 30 a page: title, link, source, snippet, date, relative time and image. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). next_page is null on the last page; there are at most 10 pages. Each page is one call, charged separately.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Search words, up to 300 characters.",
+        "maxLength": 300,
+        "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f]+$"
+      },
+      {
+        "name": "region",
+        "required": false,
+        "description": "DuckDuckGo region code, like us-en, uk-en or de-de (wt-wt for no region). Defaults to us-en.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "time",
+        "required": false,
+        "description": "Only results from the last day, week or month. Defaults to any.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "page",
+        "required": false,
+        "description": "Results page, 1 to 10. Defaults to 1.",
+        "maxLength": null,
+        "pattern": null
+      }
+    ]
+  },
+  {
+    "name": "duckduckgo_videos",
+    "path": "/search/duckduckgo/videos",
+    "group": "search_engines",
+    "title": "DuckDuckGo Videos API",
+    "description": "DuckDuckGo video results for a query, about 60 a page: title, link, description, duration, publish date, publisher, uploader, views, thumbnail and embed link. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). next_page is null on the last page; there are at most 10 pages. Each page is one call, charged separately.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Search words, up to 300 characters.",
+        "maxLength": 300,
+        "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f]+$"
+      },
+      {
+        "name": "region",
+        "required": false,
+        "description": "DuckDuckGo region code, like us-en, uk-en or de-de (wt-wt for no region). Defaults to us-en.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "time",
+        "required": false,
+        "description": "Only results from the last day, week or month. Defaults to any.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "page",
+        "required": false,
+        "description": "Results page, 1 to 10. Defaults to 1.",
+        "maxLength": null,
         "pattern": null
       }
     ]
@@ -1275,6 +1375,37 @@ export const endpoints: Endpoint[] = [
     ]
   },
   {
+    "name": "google_ai_overview",
+    "path": "/google/ai-overview",
+    "group": "google",
+    "title": "Google AI Overview API",
+    "description": "The AI Overview Google shows for a query, as text blocks and lists with its source links. Costs 25 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). When Google shows no AI Overview for the query, ai_overview is null. That is still a successful call, and it is charged. Read through a paid unblocker, so a call can take about 20 seconds.",
+    "credits": 25,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Search words, up to 200 characters.",
+        "maxLength": 200,
+        "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f]+$"
+      },
+      {
+        "name": "country",
+        "required": false,
+        "description": "Two-letter country code, for example us. Defaults to us.",
+        "maxLength": 2,
+        "pattern": "^[A-Za-z]{2}$"
+      },
+      {
+        "name": "language",
+        "required": false,
+        "description": "Language code like en or en-US. Defaults to en.",
+        "maxLength": 5,
+        "pattern": "^[a-z]{2}(-[A-Za-z]{2})?$"
+      }
+    ]
+  },
+  {
     "name": "google_autocomplete",
     "path": "/google/autocomplete",
     "group": "google",
@@ -1288,6 +1419,44 @@ export const endpoints: Endpoint[] = [
         "description": "Start of a search. Type a word or phrase. Add a trailing space to see what usually comes next.",
         "maxLength": 300,
         "pattern": null
+      }
+    ]
+  },
+  {
+    "name": "google_books",
+    "path": "/google/books",
+    "group": "google",
+    "title": "Google Books Search API",
+    "description": "Google Books results, 10 a page, with title, authors, year, preview status, description, cover and Google Books link. Costs 25 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Read through a paid unblocker, so a call can take about 20 seconds. Each page is one call, charged separately.",
+    "credits": 25,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Search words, up to 200 characters.",
+        "maxLength": 200,
+        "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f]+$"
+      },
+      {
+        "name": "page",
+        "required": false,
+        "description": "Results page, 1 to 10. Defaults to 1.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "country",
+        "required": false,
+        "description": "Two-letter country code, for example us. Defaults to us.",
+        "maxLength": 2,
+        "pattern": "^[A-Za-z]{2}$"
+      },
+      {
+        "name": "language",
+        "required": false,
+        "description": "Language code like en or en-US. Defaults to en.",
+        "maxLength": 5,
+        "pattern": "^[a-z]{2}(-[A-Za-z]{2})?$"
       }
     ]
   },
@@ -1417,6 +1586,23 @@ export const endpoints: Endpoint[] = [
     ]
   },
   {
+    "name": "google_gemini",
+    "path": "/google/gemini",
+    "group": "google",
+    "title": "Google Gemini API",
+    "description": "Gemini's answer to a prompt, as a logged-out visitor to gemini.google.com gets it: the answer in markdown and the web sources it cites, with title, link and domain. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each call is a new conversation with no account and no history. sources lists the web pages Gemini read, not all of them quoted in the answer; it is empty when Gemini used none. Answers take about 2 to 12 seconds.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "prompt",
+        "required": true,
+        "description": "What to ask Gemini, up to 4000 characters. Line breaks are fine.",
+        "maxLength": 4000,
+        "pattern": "^(?=[\\s\\S]*\\S)[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f\\x7f]+$"
+      }
+    ]
+  },
+  {
     "name": "google_goto",
     "path": "/google/goto",
     "group": "google",
@@ -1528,6 +1714,37 @@ export const endpoints: Endpoint[] = [
     ]
   },
   {
+    "name": "google_images",
+    "path": "/google/images",
+    "group": "google",
+    "title": "Google Images API",
+    "description": "Google Images results for a query with the full-size image link and size, thumbnail, title and source page. Costs 25 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Read through a paid unblocker, so a call can take about 20 seconds.",
+    "credits": 25,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Search words, up to 200 characters.",
+        "maxLength": 200,
+        "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f]+$"
+      },
+      {
+        "name": "country",
+        "required": false,
+        "description": "Two-letter country code, for example us. Defaults to us.",
+        "maxLength": 2,
+        "pattern": "^[A-Za-z]{2}$"
+      },
+      {
+        "name": "language",
+        "required": false,
+        "description": "Language code like en or en-US. Defaults to en.",
+        "maxLength": 5,
+        "pattern": "^[a-z]{2}(-[A-Za-z]{2})?$"
+      }
+    ]
+  },
+  {
     "name": "google_maps_business_search",
     "path": "/google/maps",
     "group": "google",
@@ -1548,6 +1765,51 @@ export const endpoints: Endpoint[] = [
         "description": "Page of results, 1 to 10, around 20 businesses each. Defaults to 1. Read on while has_more is true: a page past the last one is empty and still charged. Each page is one call, charged separately.",
         "maxLength": 2,
         "pattern": "^([1-9]|10)$"
+      }
+    ]
+  },
+  {
+    "name": "google_maps_leads",
+    "path": "/google/maps/leads",
+    "group": "google",
+    "title": "Google Maps Leads API",
+    "description": "Businesses from a Google Maps search with phone, website, rating and opening hours, plus the emails and social profiles found on each business's website. Costs 25 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A website that fails, blocks us or is missing is reported per business in contacts_status. No new website is started after 26 seconds, so with a large num some businesses can come back as skipped. A website on a social platform is reported as social_only, and one on a booking, form or link service as service_page. No emails are read from either, because they would belong to the platform. redirected_to names the new domain when a website forwards to another one.",
+    "credits": 25,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Search words, up to 200 characters.",
+        "maxLength": 200,
+        "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f]+$"
+      },
+      {
+        "name": "num",
+        "required": false,
+        "description": "Businesses to return, 1 to 20. Defaults to 10.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "contact_pages",
+        "required": false,
+        "description": "Extra pages read on each website after its homepage (contact or about pages), 0 to 2. Defaults to 1.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "country",
+        "required": false,
+        "description": "Two-letter country code, for example us. Defaults to us.",
+        "maxLength": 2,
+        "pattern": "^[A-Za-z]{2}$"
+      },
+      {
+        "name": "language",
+        "required": false,
+        "description": "Language code like en or en-US. Defaults to en.",
+        "maxLength": 5,
+        "pattern": "^[a-z]{2}(-[A-Za-z]{2})?$"
       }
     ]
   },
@@ -1881,6 +2143,51 @@ export const endpoints: Endpoint[] = [
     ]
   },
   {
+    "name": "google_play_charts",
+    "path": "/google/play/charts",
+    "group": "google",
+    "title": "Google Play Top Charts API",
+    "description": "Google Play top free, top paid or top grossing apps for a category and country, with rank, developer, rating, price and icon. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged).",
+    "credits": 10,
+    "params": [
+      {
+        "name": "chart",
+        "required": false,
+        "description": "Which chart. Defaults to top-free.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "category",
+        "required": false,
+        "description": "Google Play category, any case. Defaults to APPLICATION. One of: APPLICATION, ANDROID_WEAR, ART_AND_DESIGN, AUTO_AND_VEHICLES, BEAUTY, BOOKS_AND_REFERENCE, BUSINESS, COMICS, COMMUNICATION, DATING, EDUCATION, ENTERTAINMENT, EVENTS, FINANCE, FOOD_AND_DRINK, HEALTH_AND_FITNESS, HOUSE_AND_HOME, LIBRARIES_AND_DEMO, LIFESTYLE, MAPS_AND_NAVIGATION, MEDICAL, MUSIC_AND_AUDIO, NEWS_AND_MAGAZINES, PARENTING, PERSONALIZATION, PHOTOGRAPHY, PRODUCTIVITY, SHOPPING, SOCIAL, SPORTS, TOOLS, TRAVEL_AND_LOCAL, VIDEO_PLAYERS, WATCH_FACE, WEATHER, GAME, GAME_ACTION, GAME_ADVENTURE, GAME_ARCADE, GAME_BOARD, GAME_CARD, GAME_CASINO, GAME_CASUAL, GAME_EDUCATIONAL, GAME_MUSIC, GAME_PUZZLE, GAME_RACING, GAME_ROLE_PLAYING, GAME_SIMULATION, GAME_SPORTS, GAME_STRATEGY, GAME_TRIVIA, GAME_WORD, FAMILY.",
+        "maxLength": 300,
+        "pattern": null
+      },
+      {
+        "name": "country",
+        "required": false,
+        "description": "Two-letter country code, for example us. Defaults to us.",
+        "maxLength": 2,
+        "pattern": "^[A-Za-z]{2}$"
+      },
+      {
+        "name": "language",
+        "required": false,
+        "description": "Language code like en or en-US. Defaults to en.",
+        "maxLength": 5,
+        "pattern": "^[a-z]{2}(-[A-Za-z]{2})?$"
+      },
+      {
+        "name": "limit",
+        "required": false,
+        "description": "Apps to return, 1 to 200. Defaults to 50.",
+        "maxLength": null,
+        "pattern": null
+      }
+    ]
+  },
+  {
     "name": "google_play_reviews",
     "path": "/google/play/reviews",
     "group": "google",
@@ -2030,6 +2337,44 @@ export const endpoints: Endpoint[] = [
     ]
   },
   {
+    "name": "google_search",
+    "path": "/google/search",
+    "group": "google",
+    "title": "Google Search API",
+    "description": "Organic Google results for a query, 10 a page, with title, link, real address (when Google opens the link), domain, displayed link, source, snippet and date, plus People Also Ask questions. Costs 25 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). resolved_url is the page's real address, or null when Google did not open its link within 2 seconds. Expect it on about a third of the results: Google opens only some links of each page, from almost none to nearly all. link is always Google's own /goto link and opens the page in a browser, so use resolved_url when it is there and link when it is not. /google/goto can resolve a link later, one per call; Google slows down many in a row. The srsltid tracking parameter Google adds to shop links is removed from resolved_url. domain comes from the real address when that is known, else from the results page. It is null when Google shows only a name that several addresses share, like Quora or LinkedIn (source then has the name). Read through a paid unblocker, so a call can take about 20 seconds. Each page is one call, charged separately.",
+    "credits": 25,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Search words, up to 200 characters.",
+        "maxLength": 200,
+        "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f]+$"
+      },
+      {
+        "name": "page",
+        "required": false,
+        "description": "Results page, 1 to 3 (10 results per page; Google shows no more to visitors who are not signed in). Defaults to 1.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "country",
+        "required": false,
+        "description": "Two-letter country code, for example us. Defaults to us.",
+        "maxLength": 2,
+        "pattern": "^[A-Za-z]{2}$"
+      },
+      {
+        "name": "language",
+        "required": false,
+        "description": "Language code like en or en-US. Defaults to en.",
+        "maxLength": 5,
+        "pattern": "^[a-z]{2}(-[A-Za-z]{2})?$"
+      }
+    ]
+  },
+  {
     "name": "google_search_light",
     "path": "/google/search/light",
     "group": "google",
@@ -2050,6 +2395,37 @@ export const endpoints: Endpoint[] = [
         "description": "Results page, 1 to 3 (10 results per page; Google shows no more to visitors who are not signed in). Defaults to 1.",
         "maxLength": null,
         "pattern": null
+      },
+      {
+        "name": "country",
+        "required": false,
+        "description": "Two-letter country code, for example us. Defaults to us.",
+        "maxLength": 2,
+        "pattern": "^[A-Za-z]{2}$"
+      },
+      {
+        "name": "language",
+        "required": false,
+        "description": "Language code like en or en-US. Defaults to en.",
+        "maxLength": 5,
+        "pattern": "^[a-z]{2}(-[A-Za-z]{2})?$"
+      }
+    ]
+  },
+  {
+    "name": "google_shorts",
+    "path": "/google/shorts",
+    "group": "google",
+    "title": "Google Short Videos API",
+    "description": "Short videos Google shows for a query (YouTube, Instagram, TikTok, Facebook) with title, link, source and thumbnail. Costs 25 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Result links are usually Google /goto links (Google no longer puts the real address in the page): domain gives the site, or null when Google shows only a name that several addresses share, like Quora or LinkedIn (source then has the name). /google/goto resolves one link per call. Google slows down many in a row, so resolve only the links you need. Read through a paid unblocker, so a call can take about 20 seconds.",
+    "credits": 25,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Search words, up to 200 characters.",
+        "maxLength": 200,
+        "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f]+$"
       },
       {
         "name": "country",
@@ -2700,7 +3076,7 @@ export const endpoints: Endpoint[] = [
     "path": "/linkedin/jobs",
     "group": "linkedin",
     "title": "LinkedIn Jobs Search API",
-    "description": "LinkedIn job listings for a search, 10 a page, with title, company, location, posting date and link. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send at least one of keywords, location, geo_id and company_id. LinkedIn currently ignores workplace, job_type, experience and sort for searches without a login (checked 2026-12-23). Keywords, location, company and posting date work. When nothing fits the keywords, LinkedIn sends other jobs instead of an empty list, so check the titles. companyLogoUrl is null when the company has no logo. Fetched through residential proxies on our side. Each page is one call, charged separately.",
+    "description": "LinkedIn job listings for a search, 10 a page, with title, company, location, posting date and link. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send at least one of keywords, location, geo_id and company_id. LinkedIn currently ignores workplace, job_type, experience and sort for searches without a login (checked 2026-12-23). The answer lists the ones you set in ignored_filters. Keywords, location, company and posting date work. When nothing fits the keywords, LinkedIn sends other jobs instead of an empty list, so check the titles. companyLogoUrl is null when the company has no logo. Fetched through residential proxies on our side. Each page is one call, charged separately.",
     "credits": 10,
     "params": [
       {
@@ -2843,6 +3219,30 @@ export const endpoints: Endpoint[] = [
         "required": true,
         "description": "A LinkedIn profile (/in/), company or showcase page (/company/, /showcase/), or job (/jobs/view/) link. Post and article links (/posts/, /feed/update/, /pulse/) are not supported yet.",
         "maxLength": 300,
+        "pattern": null
+      }
+    ]
+  },
+  {
+    "name": "naver_search",
+    "path": "/search/naver",
+    "group": "search_engines",
+    "title": "Naver Search API",
+    "description": "Naver web results for a query, 20 a page, with title, link, snippet and source (web, blog or cafe). Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Search words, up to 300 characters.",
+        "maxLength": 300,
+        "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f]+$"
+      },
+      {
+        "name": "page",
+        "required": false,
+        "description": "Results page, 1 to 20. Defaults to 1.",
+        "maxLength": null,
         "pattern": null
       }
     ]
@@ -3229,6 +3629,120 @@ export const endpoints: Endpoint[] = [
     ]
   },
   {
+    "name": "scrape_crawl",
+    "path": "/scrape/crawl",
+    "group": "web_scraping",
+    "title": "Website Crawler API",
+    "description": "Crawl one website from a start URL, breadth first, and get up to 5 pages with their content, title and description, and optional fields extracted by CSS selectors. Costs 15 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only pages on the start site are followed. A crawl that runs out of time returns the pages fetched so far with a warning. A start page over 2 MB ends the crawl: the answer is a 502 UPSTREAM_ERROR, which is not charged. A later page over that limit is listed with success false and an error, and the crawl is charged as usual. A link to a PDF, Word (.docx), JSON or other text file returns its text. Other files, such as images, videos and zip files, are refused with a 502 UPSTREAM_ERROR, which is not charged. With a schema, a start link to any file is refused with a 502 UPSTREAM_ERROR, which is not charged. A file found later is listed with its text, or with success false and an error. Links that end in .pdf, .json, .zip or an image or video ending are not followed. Only public http and https addresses are fetched: private and internal addresses are refused. You are responsible for the sites you fetch.",
+    "credits": 15,
+    "params": [
+      {
+        "name": "url",
+        "required": true,
+        "description": "A public http or https link, up to 2048 characters.",
+        "maxLength": 2048,
+        "pattern": "^[Hh][Tt][Tt][Pp][Ss]?:\\/\\/\\S+$"
+      },
+      {
+        "name": "maxPages",
+        "required": false,
+        "description": "Pages to fetch, 1 to 5. Defaults to 5.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "depth",
+        "required": false,
+        "description": "Link depth from the start page (0 is the start page only), 0 to 3. Defaults to 2.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "includePattern",
+        "required": false,
+        "description": "Only follow paths matching this glob, like /blog/*. Up to 200 characters.",
+        "maxLength": 200,
+        "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f]+$"
+      },
+      {
+        "name": "excludePattern",
+        "required": false,
+        "description": "Skip paths matching this glob, like /tag/*. Up to 200 characters.",
+        "maxLength": 200,
+        "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f]+$"
+      },
+      {
+        "name": "format",
+        "required": false,
+        "description": "text, markdown or html. Defaults to markdown.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "schema",
+        "required": false,
+        "description": "A JSON object of field name to CSS selector, like {\"title\":\"h1\",\"links\":{\"selector\":\"a\",\"attr\":\"href\",\"multiple\":true}}. A rule can also set xpath and nested fields. Up to 2000 characters.",
+        "maxLength": 2000,
+        "pattern": "^(?=[\\s\\S]*\\S)[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f\\x7f]+$"
+      },
+      {
+        "name": "includeContent",
+        "required": false,
+        "description": "false to return only titles, descriptions and extracted fields. Defaults to true.",
+        "maxLength": null,
+        "pattern": null
+      }
+    ]
+  },
+  {
+    "name": "scrape_extract",
+    "path": "/scrape/extract",
+    "group": "web_scraping",
+    "title": "Web Data Extraction API",
+    "description": "Named fields pulled from one web page with CSS selectors you send as a JSON schema, plus the page title and description. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public http and https addresses are fetched: private and internal addresses are refused. You are responsible for the sites you fetch. A page or file over 2 MB is refused, not cut: the answer is a 502 UPSTREAM_ERROR, which is not charged. Trying again gives the same answer. Selectors work only on web pages: a link to any file, also a PDF, is refused with a 502 UPSTREAM_ERROR, which is not charged.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "url",
+        "required": true,
+        "description": "A public http or https link, up to 2048 characters.",
+        "maxLength": 2048,
+        "pattern": "^[Hh][Tt][Tt][Pp][Ss]?:\\/\\/\\S+$"
+      },
+      {
+        "name": "schema",
+        "required": true,
+        "description": "A JSON object of field name to CSS selector, like {\"title\":\"h1\",\"links\":{\"selector\":\"a\",\"attr\":\"href\",\"multiple\":true}}. A rule can also set xpath and nested fields. Up to 2000 characters.",
+        "maxLength": 2000,
+        "pattern": "^(?=[\\s\\S]*\\S)[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f\\x7f]+$"
+      }
+    ]
+  },
+  {
+    "name": "scrape_url",
+    "path": "/scrape/url",
+    "group": "web_scraping",
+    "title": "Web Scraping API",
+    "description": "The content of a public web page as text, markdown or HTML, with its title and description. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public http and https addresses are fetched: private and internal addresses are refused. You are responsible for the sites you fetch. A page or file over 2 MB is refused, not cut: the answer is a 502 UPSTREAM_ERROR, which is not charged. Trying again gives the same answer. A link to a PDF, Word (.docx), JSON or other text file returns its text. Other files, such as images, videos and zip files, are refused with a 502 UPSTREAM_ERROR, which is not charged. A page that blocks us may be read through a fallback reader.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "url",
+        "required": true,
+        "description": "A public http or https link, up to 2048 characters.",
+        "maxLength": 2048,
+        "pattern": "^[Hh][Tt][Tt][Pp][Ss]?:\\/\\/\\S+$"
+      },
+      {
+        "name": "format",
+        "required": false,
+        "description": "text, markdown or html. Defaults to text.",
+        "maxLength": null,
+        "pattern": null
+      }
+    ]
+  },
+  {
     "name": "shopify_store",
     "path": "/shopify/store",
     "group": "shopify",
@@ -3351,6 +3865,30 @@ export const endpoints: Endpoint[] = [
         "description": "A Spotlight link like https://www.snapchat.com/spotlight/<id> or https://www.snapchat.com/@<creator>/spotlight/<id>.",
         "maxLength": 2000,
         "pattern": "^https:\\/\\/(www\\.)?snapchat\\.com\\/(@[A-Za-z0-9._-]{1,40}\\/)?spotlight\\/[A-Za-z0-9_-]{20,120}\\/?([?#]\\S*)?$"
+      }
+    ]
+  },
+  {
+    "name": "social_profiles_age_gender",
+    "path": "/social-profiles/age-gender",
+    "group": "social_profiles",
+    "title": "Age and Gender Detection API",
+    "description": "Apparent age range and gender from a profile photo, estimated by an AI vision model, with a confidence for each: from a social profile link (its profile photo) or any image link. Costs 15 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send url or image_url. An estimate of how old the person looks, not their real age: ageRange is low to high years, confidence is 0 to 100 (null when the model gives none). A photo with no face or more than one person (a logo, a group), or a profile with no photo, is a 502 UPSTREAM_ERROR, which is not charged. An unknown profile is a 404, which is not charged. Up to 500 estimates an hour per account; past that the answer is a 502 UPSTREAM_ERROR, which is not charged.",
+    "credits": 15,
+    "params": [
+      {
+        "name": "url",
+        "required": false,
+        "description": "A profile link on Instagram, TikTok, YouTube, X, LinkedIn, Twitch or Facebook, like https://x.com/levelsio.",
+        "maxLength": 300,
+        "pattern": "^[hH][tT][tT][pP][sS]?:\\/\\/([A-Za-z0-9-]+\\.)?([fF][aA][cC][eE][bB][oO][oO][kK]\\.[cC][oO][mM]|[fF][bB]\\.[cC][oO][mM]|[iI][nN][sS][tT][aA][gG][rR][aA][mM]\\.[cC][oO][mM]|[tT][wW][iI][tT][tT][eE][rR]\\.[cC][oO][mM]|[xX]\\.[cC][oO][mM]|[lL][iI][nN][kK][eE][dD][iI][nN]\\.[cC][oO][mM]|[yY][oO][uU][tT][uU][bB][eE]\\.[cC][oO][mM]|[tT][iI][kK][tT][oO][kK]\\.[cC][oO][mM]|[tT][wW][iI][tT][cC][hH]\\.[tT][vV])\\/\\S+$"
+      },
+      {
+        "name": "image_url",
+        "required": false,
+        "description": "Instead of url: an https link to the image, up to 2048 characters.",
+        "maxLength": 2048,
+        "pattern": "^[hH][tT][tT][pP][sS]:\\/\\/[A-Za-z0-9.-]+(:443)?([/?#]\\S*)?$"
       }
     ]
   },
@@ -3758,9 +4296,9 @@ export const endpoints: Endpoint[] = [
       {
         "name": "username",
         "required": true,
-        "description": "A TikTok username like khaby.lame (a leading @ is fine), or a tiktok.com/@username link.",
+        "description": "A TikTok username like khaby.lame (a leading @ is fine), or a tiktok.com/@username link. Short links from the app work too.",
         "maxLength": 200,
-        "pattern": "^(@?[A-Za-z0-9_.]{1,40}|https?:\\/\\/([A-Za-z0-9-]+\\.)*[tT][iI][kK][tT][oO][kK]\\.[cC][oO][mM]\\/@[A-Za-z0-9_.]{1,40}([/?#]\\S*)?)$"
+        "pattern": "^(@?[A-Za-z0-9_.]{1,40}|https?:\\/\\/([A-Za-z0-9-]+\\.)*[tT][iI][kK][tT][oO][kK]\\.[cC][oO][mM]\\/@[A-Za-z0-9_.]{1,40}([/?#]\\S*)?|https?:\\/\\/(([vV][mM]|[vV][tT])\\.[tT][iI][kK][tT][oO][kK]\\.[cC][oO][mM]|([A-Za-z0-9-]+\\.)*[tT][iI][kK][tT][oO][kK]\\.[cC][oO][mM]\\/t)\\/[A-Za-z0-9]{5,20}\\/?([?#]\\S*)?)$"
       },
       {
         "name": "cursor",
@@ -3814,15 +4352,15 @@ export const endpoints: Endpoint[] = [
     "path": "/tiktok/comments",
     "group": "tiktok",
     "title": "TikTok Comments API",
-    "description": "Comments on a TikTok video with text, time, likes, reply count, language and author, up to 50 a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send url or video_id. For a photo post send video_id: its /photo/ link is refused. An unknown video, or one with comments turned off, answers an empty list. Each page is one call, charged separately.",
+    "description": "Comments on a TikTok video with text, time, likes, reply count, language and author, up to 50 a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send url or video_id. Both work for photo posts too. An unknown video, or one with comments turned off, answers an empty list. Each page is one call, charged separately.",
     "credits": 10,
     "params": [
       {
         "name": "url",
         "required": false,
-        "description": "A TikTok video link (tiktok.com/@user/video/<id>) or a short link (vm.tiktok.com/<code>).",
+        "description": "A link to a TikTok video or photo post (tiktok.com/@user/video/<id>). Short links from the app (vm.tiktok.com/<code>) work too.",
         "maxLength": 500,
-        "pattern": "^https?:\\/\\/(([vV][mM]|[vV][tT])\\.[tT][iI][kK][tT][oO][kK]\\.[cC][oO][mM]\\/[A-Za-z0-9]{5,20}\\/?|([A-Za-z0-9-]+\\.)*[tT][iI][kK][tT][oO][kK]\\.[cC][oO][mM]\\/(t\\/[A-Za-z0-9]{5,20}\\/?|@[A-Za-z0-9_.-]{1,40}\\/video\\/\\d{15,22}|v\\/\\d{15,22}))([/?#]\\S*)?$"
+        "pattern": "^https?:\\/\\/((([vV][mM]|[vV][tT])\\.[tT][iI][kK][tT][oO][kK]\\.[cC][oO][mM]|([A-Za-z0-9-]+\\.)*[tT][iI][kK][tT][oO][kK]\\.[cC][oO][mM]\\/t)\\/[A-Za-z0-9]{5,20}\\/?([?#]\\S*)?|([A-Za-z0-9-]+\\.)*[tT][iI][kK][tT][oO][kK]\\.[cC][oO][mM]\\/(@[A-Za-z0-9_.-]{1,40}\\/(video|photo)\\/\\d{15,22}|v\\/\\d{15,22})([/?#]\\S*)?)$"
       },
       {
         "name": "video_id",
@@ -3858,7 +4396,7 @@ export const endpoints: Endpoint[] = [
       {
         "name": "username",
         "required": true,
-        "description": "TikTok username. Type a username with or without the @, or paste a profile link.",
+        "description": "TikTok username. Type a username with or without the @, or paste a profile or video link. Short links from the app work too.",
         "maxLength": 300,
         "pattern": null
       }
@@ -3892,9 +4430,9 @@ export const endpoints: Endpoint[] = [
       {
         "name": "username",
         "required": true,
-        "description": "A TikTok username like khaby.lame (a leading @ is fine), or a tiktok.com/@username link.",
+        "description": "A TikTok username like khaby.lame (a leading @ is fine), or a tiktok.com/@username link. Short links from the app work too.",
         "maxLength": 200,
-        "pattern": "^(@?[A-Za-z0-9_.]{1,40}|https?:\\/\\/([A-Za-z0-9-]+\\.)*[tT][iI][kK][tT][oO][kK]\\.[cC][oO][mM]\\/@[A-Za-z0-9_.]{1,40}([/?#]\\S*)?)$"
+        "pattern": "^(@?[A-Za-z0-9_.]{1,40}|https?:\\/\\/([A-Za-z0-9-]+\\.)*[tT][iI][kK][tT][oO][kK]\\.[cC][oO][mM]\\/@[A-Za-z0-9_.]{1,40}([/?#]\\S*)?|https?:\\/\\/(([vV][mM]|[vV][tT])\\.[tT][iI][kK][tT][oO][kK]\\.[cC][oO][mM]|([A-Za-z0-9-]+\\.)*[tT][iI][kK][tT][oO][kK]\\.[cC][oO][mM]\\/t)\\/[A-Za-z0-9]{5,20}\\/?([?#]\\S*)?)$"
       }
     ]
   },
@@ -3909,9 +4447,9 @@ export const endpoints: Endpoint[] = [
       {
         "name": "username",
         "required": true,
-        "description": "A TikTok username like khaby.lame (a leading @ is fine), or a tiktok.com/@username link.",
+        "description": "A TikTok username like khaby.lame (a leading @ is fine), or a tiktok.com/@username link. Short links from the app work too.",
         "maxLength": 200,
-        "pattern": "^(@?[A-Za-z0-9_.]{1,40}|https?:\\/\\/([A-Za-z0-9-]+\\.)*[tT][iI][kK][tT][oO][kK]\\.[cC][oO][mM]\\/@[A-Za-z0-9_.]{1,40}([/?#]\\S*)?)$"
+        "pattern": "^(@?[A-Za-z0-9_.]{1,40}|https?:\\/\\/([A-Za-z0-9-]+\\.)*[tT][iI][kK][tT][oO][kK]\\.[cC][oO][mM]\\/@[A-Za-z0-9_.]{1,40}([/?#]\\S*)?|https?:\\/\\/(([vV][mM]|[vV][tT])\\.[tT][iI][kK][tT][oO][kK]\\.[cC][oO][mM]|([A-Za-z0-9-]+\\.)*[tT][iI][kK][tT][oO][kK]\\.[cC][oO][mM]\\/t)\\/[A-Za-z0-9]{5,20}\\/?([?#]\\S*)?)$"
       },
       {
         "name": "cursor",
@@ -3933,9 +4471,9 @@ export const endpoints: Endpoint[] = [
       {
         "name": "username",
         "required": true,
-        "description": "A TikTok username like khaby.lame (a leading @ is fine), or a tiktok.com/@username link.",
+        "description": "A TikTok username like khaby.lame (a leading @ is fine), or a tiktok.com/@username link. Short links from the app work too.",
         "maxLength": 200,
-        "pattern": "^(@?[A-Za-z0-9_.]{1,40}|https?:\\/\\/([A-Za-z0-9-]+\\.)*[tT][iI][kK][tT][oO][kK]\\.[cC][oO][mM]\\/@[A-Za-z0-9_.]{1,40}([/?#]\\S*)?)$"
+        "pattern": "^(@?[A-Za-z0-9_.]{1,40}|https?:\\/\\/([A-Za-z0-9-]+\\.)*[tT][iI][kK][tT][oO][kK]\\.[cC][oO][mM]\\/@[A-Za-z0-9_.]{1,40}([/?#]\\S*)?|https?:\\/\\/(([vV][mM]|[vV][tT])\\.[tT][iI][kK][tT][oO][kK]\\.[cC][oO][mM]|([A-Za-z0-9-]+\\.)*[tT][iI][kK][tT][oO][kK]\\.[cC][oO][mM]\\/t)\\/[A-Za-z0-9]{5,20}\\/?([?#]\\S*)?)$"
       }
     ]
   },
@@ -3950,9 +4488,9 @@ export const endpoints: Endpoint[] = [
       {
         "name": "username",
         "required": true,
-        "description": "A TikTok username like khaby.lame (a leading @ is fine), or a tiktok.com/@username link.",
+        "description": "A TikTok username like khaby.lame (a leading @ is fine), or a tiktok.com/@username link. Short links from the app work too.",
         "maxLength": 200,
-        "pattern": "^(@?[A-Za-z0-9_.]{1,40}|https?:\\/\\/([A-Za-z0-9-]+\\.)*[tT][iI][kK][tT][oO][kK]\\.[cC][oO][mM]\\/@[A-Za-z0-9_.]{1,40}([/?#]\\S*)?)$"
+        "pattern": "^(@?[A-Za-z0-9_.]{1,40}|https?:\\/\\/([A-Za-z0-9-]+\\.)*[tT][iI][kK][tT][oO][kK]\\.[cC][oO][mM]\\/@[A-Za-z0-9_.]{1,40}([/?#]\\S*)?|https?:\\/\\/(([vV][mM]|[vV][tT])\\.[tT][iI][kK][tT][oO][kK]\\.[cC][oO][mM]|([A-Za-z0-9-]+\\.)*[tT][iI][kK][tT][oO][kK]\\.[cC][oO][mM]\\/t)\\/[A-Za-z0-9]{5,20}\\/?([?#]\\S*)?)$"
       },
       {
         "name": "cursor",
@@ -3974,7 +4512,7 @@ export const endpoints: Endpoint[] = [
       {
         "name": "username",
         "required": true,
-        "description": "TikTok username. Type a username with or without the @, or paste a profile link.",
+        "description": "TikTok username. Type a username with or without the @, or paste a profile or video link. Short links from the app work too.",
         "maxLength": 300,
         "pattern": null
       }
@@ -4025,7 +4563,7 @@ export const endpoints: Endpoint[] = [
       {
         "name": "url",
         "required": true,
-        "description": "TikTok video link. Paste the full video link. Short vm.tiktok.com links are not supported, open them first and copy the long link.",
+        "description": "TikTok video link. Send the link of a video, like https://www.tiktok.com/@username/video/<number>. Short links from the app work too.",
         "maxLength": 300,
         "pattern": null
       }
@@ -4042,7 +4580,7 @@ export const endpoints: Endpoint[] = [
       {
         "name": "username",
         "required": true,
-        "description": "TikTok username. Type a username with or without the @, or paste a profile link.",
+        "description": "TikTok username. Type a username with or without the @, or paste a profile or video link. Short links from the app work too.",
         "maxLength": 300,
         "pattern": null
       }
@@ -4414,7 +4952,7 @@ export const endpoints: Endpoint[] = [
     "path": "/walmart/reviews",
     "group": "walmart",
     "title": "Walmart Reviews API",
-    "description": "Reviews of a Walmart product: overall rating, review count, rating breakdown, the top positive and negative review, and a page of reviews. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged).",
+    "description": "Reviews of a Walmart product: overall rating, review count, rating breakdown, the top positive and negative review, and a page of reviews. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). total_count is everybody who gave stars. reviews_with_text counts the written reviews, the ones reviews can show.",
     "credits": 10,
     "params": [
       {
@@ -4423,6 +4961,75 @@ export const endpoints: Endpoint[] = [
         "description": "A walmart.com reviews link, like https://www.walmart.com/reviews/product/15840257186.",
         "maxLength": 2000,
         "pattern": "^https?:\\/\\/(www\\.)?walmart\\.com\\/reviews\\/product\\/\\d{1,20}([/?#]\\S*)?$"
+      }
+    ]
+  },
+  {
+    "name": "wayback_captures",
+    "path": "/wayback/captures",
+    "group": "wayback_machine",
+    "title": "Wayback Machine Captures API",
+    "description": "Wayback Machine captures of a URL or domain, oldest first, with time, status, type, size and archive link, filtered by date range. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Returns capture details and archive.org links, not the archived pages.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "url",
+        "required": true,
+        "description": "A URL or a bare domain like example.com, up to 500 characters, no spaces.",
+        "maxLength": 500,
+        "pattern": "^\\S+$"
+      },
+      {
+        "name": "from",
+        "required": false,
+        "description": "Only captures from this date on. A date like 2020, 2020-05, 2020-05-17 or 20200517123000.",
+        "maxLength": 300,
+        "pattern": null
+      },
+      {
+        "name": "to",
+        "required": false,
+        "description": "Only captures up to this date. A date like 2020, 2020-05, 2020-05-17 or 20200517123000.",
+        "maxLength": 300,
+        "pattern": null
+      },
+      {
+        "name": "limit",
+        "required": false,
+        "description": "Captures to return, 1 to 1000. Defaults to 100.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "collapse",
+        "required": false,
+        "description": "Keep one capture per day, month or year. Defaults to none.",
+        "maxLength": null,
+        "pattern": null
+      }
+    ]
+  },
+  {
+    "name": "wayback_snapshot",
+    "path": "/wayback/snapshot",
+    "group": "wayback_machine",
+    "title": "Wayback Machine Snapshot API",
+    "description": "The Wayback Machine capture of a URL closest to a date, or the latest one, with its archive link. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Returns capture details and archive.org links, not the archived pages. If the archive only has redirects or error pages for an address, the answer can be a 404.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "url",
+        "required": true,
+        "description": "A URL or a bare domain like example.com, up to 500 characters, no spaces.",
+        "maxLength": 500,
+        "pattern": "^\\S+$"
+      },
+      {
+        "name": "timestamp",
+        "required": false,
+        "description": "The capture closest to this date. Leave out for the latest. A date like 2020, 2020-05, 2020-05-17 or 20200517123000.",
+        "maxLength": 300,
+        "pattern": null
       }
     ]
   },
@@ -4518,6 +5125,75 @@ export const endpoints: Endpoint[] = [
     "params": []
   },
   {
+    "name": "wikipedia_article",
+    "path": "/wikipedia/article",
+    "group": "wikipedia",
+    "title": "Wikipedia Article API",
+    "description": "A Wikipedia article's summary, description, image, coordinates, Wikidata id and last edit time, with the full plain text on request. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send title or url. An unknown article is a 404. Wikipedia text is CC BY-SA 4.0: credit Wikipedia and link the article when you republish it.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "title",
+        "required": false,
+        "description": "The article title, like Coffee, up to 255 characters.",
+        "maxLength": 255,
+        "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f]+$"
+      },
+      {
+        "name": "url",
+        "required": false,
+        "description": "Instead of title: an article link like https://en.wikipedia.org/wiki/Coffee. Its language wins over lang.",
+        "maxLength": 2000,
+        "pattern": "^[Hh][Tt][Tt][Pp][Ss]:\\/\\/[A-Za-z]{2,3}(-[A-Za-z]{2,8})?\\.([Mm]\\.)?[Ww][Ii][Kk][Ii][Pp][Ee][Dd][Ii][Aa]\\.[Oo][Rr][Gg]\\/wiki\\/[^\\s?#]+([?#]\\S*)?$"
+      },
+      {
+        "name": "lang",
+        "required": false,
+        "description": "Wikipedia language code like en, de or pt-br. Defaults to en.",
+        "maxLength": 12,
+        "pattern": "^[A-Za-z]{2,3}(-[A-Za-z]{2,8})?$"
+      },
+      {
+        "name": "full_text",
+        "required": false,
+        "description": "true to add the article's full plain text (up to 200,000 characters). Defaults to false.",
+        "maxLength": null,
+        "pattern": null
+      }
+    ]
+  },
+  {
+    "name": "wikipedia_search",
+    "path": "/wikipedia/search",
+    "group": "wikipedia",
+    "title": "Wikipedia Search API",
+    "description": "Wikipedia articles matching a query, with title, description, excerpt, thumbnail and link. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Wikipedia text is CC BY-SA 4.0: credit Wikipedia and link the article when you republish it.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Search words, up to 300 characters.",
+        "maxLength": 300,
+        "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f]+$"
+      },
+      {
+        "name": "lang",
+        "required": false,
+        "description": "Wikipedia language code like en, de or pt-br. Defaults to en.",
+        "maxLength": 12,
+        "pattern": "^[A-Za-z]{2,3}(-[A-Za-z]{2,8})?$"
+      },
+      {
+        "name": "limit",
+        "required": false,
+        "description": "Articles to return, 1 to 50. Defaults to 10.",
+        "maxLength": null,
+        "pattern": null
+      }
+    ]
+  },
+  {
     "name": "x_video_transcript",
     "path": "/twitter/transcript",
     "group": "x_twitter",
@@ -4596,6 +5272,30 @@ export const endpoints: Endpoint[] = [
         "description": "Search words, up to 100 characters.",
         "maxLength": 100,
         "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f]+$"
+      }
+    ]
+  },
+  {
+    "name": "yahoo_search",
+    "path": "/search/yahoo",
+    "group": "search_engines",
+    "title": "Yahoo Search API",
+    "description": "Yahoo web results for a query with title, link and snippet. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Yahoo's page holds 7 to 10 results, so a larger num may return fewer.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Search words, up to 300 characters.",
+        "maxLength": 300,
+        "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f]+$"
+      },
+      {
+        "name": "num",
+        "required": false,
+        "description": "Results to return, 1 to 100. Defaults to 10.",
+        "maxLength": null,
+        "pattern": null
       }
     ]
   },
@@ -5109,7 +5809,7 @@ export const endpoints: Endpoint[] = [
     "path": "/youtube/video",
     "group": "youtube",
     "title": "YouTube Tags API",
-    "description": "See the tags and keywords any YouTube video uses. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Tags are only shown when the creator added them. Many videos have none. Tags are a small signal for YouTube search. Title, description and viewer behavior matter far more.",
+    "description": "See the tags and keywords any YouTube video uses. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Tags are only shown when the creator added them. Many videos have none. include=related adds up to about 20 videos at the same price: position, id, title, link, channel name, views, age, length and thumbnail. YouTube chooses them for a visitor without an account, and they change over time. If the answer has none, the call fails and is not charged.",
     "credits": 10,
     "params": [
       {
@@ -5117,6 +5817,13 @@ export const endpoints: Endpoint[] = [
         "required": true,
         "description": "YouTube video link. Works with watch, youtu.be, Shorts and embed links, or a bare video ID.",
         "maxLength": 300,
+        "pattern": null
+      },
+      {
+        "name": "include",
+        "required": false,
+        "description": "related adds the videos YouTube suggests next to this one, as related.",
+        "maxLength": null,
         "pattern": null
       }
     ]
@@ -5126,7 +5833,7 @@ export const endpoints: Endpoint[] = [
     "path": "/youtube/transcript",
     "group": "youtube",
     "title": "YouTube Transcript API",
-    "description": "Convert any YouTube video to a transcript with timestamps. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A transcript exists only when the video has captions, written by the creator or generated by YouTube. Private videos and videos with captions turned off return no transcript. Auto-generated captions can contain mistakes, especially with names and technical terms. language in the answer says which captions you got. A code without a region also finds a regional one: en can give en-GB. A code with a region is exact: pt-BR never gives pt-PT. For Chinese, send the full code, such as zh-CN or zh-TW. The answer and the 404 use YouTube's own codes: he works for Hebrew, but YouTube calls it iw. Captions with exactly the code you send come first, then regional ones. Among those, captions the creator added come before automatic ones (isAutoGenerated), then YouTube's order counts. Captions are not translated: you get the languages the video has.",
+    "description": "Convert any YouTube video to a transcript with timestamps. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A transcript exists only when the video has captions, written by the creator or generated by YouTube. Private videos and videos with captions turned off return no transcript. Auto-generated captions can contain mistakes, especially with names and technical terms. language in the answer says which captions you got. A code without a region also finds a regional one: en can give en-GB. A code with a region is exact: pt-BR never gives pt-PT. For Chinese, send the full code, such as zh-CN or zh-TW. The answer and the 404 use YouTube's own codes: he works for Hebrew, but YouTube calls it iw. Captions with exactly the code you send come first, then regional ones. Among those, captions the creator added come before automatic ones (isAutoGenerated), then YouTube's order counts. Captions are not translated: you get the languages the video has. format=text returns text, its textLength and no timed lines. With max_chars the text comes in pages: send nextOffset from the answer as offset to get the next one. The last page has no nextOffset. Each page is one call.",
     "credits": 10,
     "params": [
       {
@@ -5142,6 +5849,27 @@ export const endpoints: Endpoint[] = [
         "description": "Caption language code, such as de or pt-BR. /youtube/transcript/languages lists the codes a video has. A language the video does not have is a 404 that names the ones it has. Without this parameter you get the captions with the code en or, when there are none, other captions the video has.",
         "maxLength": 21,
         "pattern": "^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8}){0,2}$"
+      },
+      {
+        "name": "format",
+        "required": false,
+        "description": "segments (timed lines) or text (the text only). Defaults to segments.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "offset",
+        "required": false,
+        "description": "With format=text: the character to start from, for paging long text. Defaults to 0.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "max_chars",
+        "required": false,
+        "description": "With format=text: at most this many characters, 1000 to 1000000.",
+        "maxLength": null,
+        "pattern": null
       }
     ]
   },
