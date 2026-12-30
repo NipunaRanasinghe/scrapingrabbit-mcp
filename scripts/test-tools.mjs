@@ -198,6 +198,39 @@ await test("a refusal and a long answer look the same as from the endpoint's own
   }
   await direct.close();
 });
+await test("the endpoints' own tools take numbers too, with the same rules and the same description as before", async () => {
+  const direct = await connect("shopify, tiktok, airbnb, amazon");
+  try {
+    const run = async (name, args) => {
+      const answer = await direct.callTool({ name, arguments: args });
+      return { isError: Boolean(answer.isError), text: answer.content[0].text };
+    };
+    const listed = Object.fromEntries((await direct.listTools()).tools.map((tool) => [tool.name, tool.inputSchema]));
+    assert.equal(listed.shopify_products.properties.limit.type, "string");
+    assert.deepEqual(listed.shopify_products.required, ["store"]);
+
+    assert.equal((await run("shopify_products", { store: "example.com", limit: 25 })).isError, false);
+    assert.equal(seen.at(-1).url.searchParams.get("limit"), "25");
+    await run("airbnb_search", { location: "Berlin", adults: 2 });
+    assert.equal(seen.at(-1).url.searchParams.get("adults"), "2");
+
+    const before = seen.length;
+    for (const [name, args, reason] of [
+      ["amazon_product_search", { query: "desk", page: 99 }, /page/],
+      ["shopify_products", { limit: 25 }, /store/],
+      ["shopify_products", { store: null }, /store/],
+      ["shopify_products", { store: { a: 1 } }, /store/],
+      ["tiktok_comments", { video_id: 7391234567890123456 }, /in quotes/],
+    ]) {
+      const answer = await run(name, args);
+      assert.equal(answer.isError, true, JSON.stringify(args));
+      assert.match(answer.text, reason);
+    }
+    assert.equal(seen.length, before);
+  } finally {
+    await direct.close();
+  }
+});
 await test("the search finds the endpoint people mean, and says so when there is none", async () => {
   for (const [query, name] of Object.entries({
     "tiktok comments": "tiktok_comment",
