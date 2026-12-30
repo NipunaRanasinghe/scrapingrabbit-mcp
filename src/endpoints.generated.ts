@@ -44,9 +44,9 @@ export const endpoints: Endpoint[] = [
       {
         "name": "url",
         "required": false,
-        "description": "Instead of listing_id: an Airbnb listing link (…/rooms/<id>, any Airbnb country site).",
+        "description": "Instead of listing_id: an Airbnb listing link (…/rooms/<id>, any Airbnb country site). Short links from the app work too, like https://www.airbnb.com/l/<code>.",
         "maxLength": 500,
-        "pattern": "^https?:\\/\\/([a-z0-9-]+\\.)?airbnb\\.(com|[a-z]{2}|co\\.[a-z]{2}|com\\.[a-z]{2})\\/rooms\\/(plus\\/)?\\d{3,25}([/?#]\\S*)?$"
+        "pattern": "^https?:\\/\\/(([a-z0-9-]+\\.)?airbnb\\.(com|[a-z]{2}|co\\.[a-z]{2}|com\\.[a-z]{2})\\/rooms\\/(plus\\/)?\\d{3,25}([/?#]\\S*)?|(abnb\\.me|(www\\.)?airbnb\\.com\\/l)\\/[A-Za-z0-9_-]{4,40}\\/?([?#]\\S*)?)$"
       }
     ]
   },
@@ -68,9 +68,9 @@ export const endpoints: Endpoint[] = [
       {
         "name": "url",
         "required": false,
-        "description": "Instead of listing_id: an Airbnb listing link (…/rooms/<id>, any Airbnb country site).",
+        "description": "Instead of listing_id: an Airbnb listing link (…/rooms/<id>, any Airbnb country site). Short links from the app work too, like https://www.airbnb.com/l/<code>.",
         "maxLength": 500,
-        "pattern": "^https?:\\/\\/([a-z0-9-]+\\.)?airbnb\\.(com|[a-z]{2}|co\\.[a-z]{2}|com\\.[a-z]{2})\\/rooms\\/(plus\\/)?\\d{3,25}([/?#]\\S*)?$"
+        "pattern": "^https?:\\/\\/(([a-z0-9-]+\\.)?airbnb\\.(com|[a-z]{2}|co\\.[a-z]{2}|com\\.[a-z]{2})\\/rooms\\/(plus\\/)?\\d{3,25}([/?#]\\S*)?|(abnb\\.me|(www\\.)?airbnb\\.com\\/l)\\/[A-Za-z0-9_-]{4,40}\\/?([?#]\\S*)?)$"
       },
       {
         "name": "page",
@@ -2050,9 +2050,9 @@ export const endpoints: Endpoint[] = [
       {
         "name": "url",
         "required": false,
-        "description": "A Google Maps place link that contains the place's data id (0x...:0x...).",
+        "description": "A link to one Google Maps place: a maps.app.goo.gl link from the app, or a long link that contains the place's data id (0x...:0x...).",
         "maxLength": 2000,
-        "pattern": "^https:\\/\\/(www\\.|maps\\.)?google\\.((com|[a-z]{2}|co\\.[a-z]{2}|com\\.[a-z]{2})|cat)\\/maps\\/([^\\s%]|%[0-9A-Fa-f]{2})*0x[0-9a-fA-F]{1,20}(:|%3A|%3a)0x[0-9a-fA-F]{1,20}([^\\s%]|%[0-9A-Fa-f]{2})*$"
+        "pattern": "^https:\\/\\/((www\\.|maps\\.)?google\\.((com|[a-z]{2}|co\\.[a-z]{2}|com\\.[a-z]{2})|cat)(\\/maps\\/([^\\s%]|%[0-9A-Fa-f]{2})*|(\\/maps)?\\/?\\?([^\\s%]|%[0-9A-Fa-f]{2})*ftid=)0x[0-9a-fA-F]{1,20}(:|%3A|%3a)0x[0-9a-fA-F]{1,20}([^\\s%]|%[0-9A-Fa-f]{2})*|(maps\\.app\\.goo\\.gl|goo\\.gl\\/maps)\\/[A-Za-z0-9_-]{4,40}\\/?([?#]\\S*)?)$"
       },
       {
         "name": "next_page_token",
@@ -2095,9 +2095,9 @@ export const endpoints: Endpoint[] = [
       {
         "name": "url",
         "required": false,
-        "description": "A Google Maps place link that contains the place's data id (0x...:0x...).",
+        "description": "A link to one Google Maps place: a maps.app.goo.gl link from the app, or a long link that contains the place's data id (0x...:0x...).",
         "maxLength": 2000,
-        "pattern": "^https:\\/\\/(www\\.|maps\\.)?google\\.((com|[a-z]{2}|co\\.[a-z]{2}|com\\.[a-z]{2})|cat)\\/maps\\/([^\\s%]|%[0-9A-Fa-f]{2})*0x[0-9a-fA-F]{1,20}(:|%3A|%3a)0x[0-9a-fA-F]{1,20}([^\\s%]|%[0-9A-Fa-f]{2})*$"
+        "pattern": "^https:\\/\\/((www\\.|maps\\.)?google\\.((com|[a-z]{2}|co\\.[a-z]{2}|com\\.[a-z]{2})|cat)(\\/maps\\/([^\\s%]|%[0-9A-Fa-f]{2})*|(\\/maps)?\\/?\\?([^\\s%]|%[0-9A-Fa-f]{2})*ftid=)0x[0-9a-fA-F]{1,20}(:|%3A|%3a)0x[0-9a-fA-F]{1,20}([^\\s%]|%[0-9A-Fa-f]{2})*|(maps\\.app\\.goo\\.gl|goo\\.gl\\/maps)\\/[A-Za-z0-9_-]{4,40}\\/?([?#]\\S*)?)$"
       },
       {
         "name": "country",
@@ -2133,9 +2133,9 @@ export const endpoints: Endpoint[] = [
       {
         "name": "url",
         "required": false,
-        "description": "A Google Maps place link that contains the place's data id (0x...:0x...).",
+        "description": "A link to one Google Maps place: a maps.app.goo.gl link from the app, or a long link that contains the place's data id (0x...:0x...).",
         "maxLength": 2000,
-        "pattern": "^https:\\/\\/(www\\.|maps\\.)?google\\.((com|[a-z]{2}|co\\.[a-z]{2}|com\\.[a-z]{2})|cat)\\/maps\\/([^\\s%]|%[0-9A-Fa-f]{2})*0x[0-9a-fA-F]{1,20}(:|%3A|%3a)0x[0-9a-fA-F]{1,20}([^\\s%]|%[0-9A-Fa-f]{2})*$"
+        "pattern": "^https:\\/\\/((www\\.|maps\\.)?google\\.((com|[a-z]{2}|co\\.[a-z]{2}|com\\.[a-z]{2})|cat)(\\/maps\\/([^\\s%]|%[0-9A-Fa-f]{2})*|(\\/maps)?\\/?\\?([^\\s%]|%[0-9A-Fa-f]{2})*ftid=)0x[0-9a-fA-F]{1,20}(:|%3A|%3a)0x[0-9a-fA-F]{1,20}([^\\s%]|%[0-9A-Fa-f]{2})*|(maps\\.app\\.goo\\.gl|goo\\.gl\\/maps)\\/[A-Za-z0-9_-]{4,40}\\/?([?#]\\S*)?)$"
       },
       {
         "name": "sort",
@@ -4287,7 +4287,7 @@ export const endpoints: Endpoint[] = [
       {
         "name": "username",
         "required": true,
-        "description": "Snapchat username or profile link. Enter a username, with or without the @, or paste a snapchat.com/@name or snapchat.com/add/name link.",
+        "description": "Snapchat username or profile link. Send a username, with or without the @, or a snapchat.com/@name or snapchat.com/add/name link. A short link from the app is opened too, as long as Snapchat still knows it.",
         "maxLength": 300,
         "pattern": null
       },
@@ -4311,9 +4311,9 @@ export const endpoints: Endpoint[] = [
       {
         "name": "url",
         "required": true,
-        "description": "A Spotlight link like https://www.snapchat.com/spotlight/<id> or https://www.snapchat.com/@<creator>/spotlight/<id>.",
+        "description": "A Spotlight link like https://www.snapchat.com/spotlight/<id> or https://www.snapchat.com/@<creator>/spotlight/<id>. A short link from the app (https://t.snapchat.com/<code>) is opened too, as long as Snapchat still knows it.",
         "maxLength": 2000,
-        "pattern": "^https:\\/\\/(www\\.)?snapchat\\.com\\/(@[A-Za-z0-9._-]{1,40}\\/)?spotlight\\/[A-Za-z0-9_-]{20,120}\\/?([?#]\\S*)?$"
+        "pattern": "^https:\\/\\/((www\\.)?snapchat\\.com\\/(@[A-Za-z0-9._-]{1,40}\\/)?spotlight\\/[A-Za-z0-9_-]{20,120}|(t\\.snapchat\\.com|(www\\.)?snapchat\\.com\\/t)\\/[A-Za-z0-9_-]{4,40})\\/?([?#]\\S*)?$"
       }
     ]
   },
@@ -4328,9 +4328,9 @@ export const endpoints: Endpoint[] = [
       {
         "name": "url",
         "required": true,
-        "description": "A Spotlight link like https://www.snapchat.com/spotlight/<id> or https://www.snapchat.com/@<creator>/spotlight/<id>.",
+        "description": "A Spotlight link like https://www.snapchat.com/spotlight/<id> or https://www.snapchat.com/@<creator>/spotlight/<id>. A short link from the app (https://t.snapchat.com/<code>) is opened too, as long as Snapchat still knows it.",
         "maxLength": 2000,
-        "pattern": "^https:\\/\\/(www\\.)?snapchat\\.com\\/(@[A-Za-z0-9._-]{1,40}\\/)?spotlight\\/[A-Za-z0-9_-]{20,120}\\/?([?#]\\S*)?$"
+        "pattern": "^https:\\/\\/((www\\.)?snapchat\\.com\\/(@[A-Za-z0-9._-]{1,40}\\/)?spotlight\\/[A-Za-z0-9_-]{20,120}|(t\\.snapchat\\.com|(www\\.)?snapchat\\.com\\/t)\\/[A-Za-z0-9_-]{4,40})\\/?([?#]\\S*)?$"
       }
     ]
   },
@@ -4369,9 +4369,9 @@ export const endpoints: Endpoint[] = [
       {
         "name": "url",
         "required": true,
-        "description": "A SoundCloud profile link like https://soundcloud.com/<user>.",
+        "description": "A SoundCloud profile link like https://soundcloud.com/<user>. Short links from the app work too, like https://on.soundcloud.com/<code>.",
         "maxLength": 2000,
-        "pattern": "^https?:\\/\\/(www\\.|m\\.)?soundcloud\\.com\\/[A-Za-z0-9_-]{1,100}\\/?([?#]\\S*)?$"
+        "pattern": "^https?:\\/\\/((www\\.|m\\.)?soundcloud\\.com\\/[A-Za-z0-9_-]{1,255}|on\\.soundcloud\\.com\\/[A-Za-z0-9_-]{4,40})\\/?([?#]\\S*)?$"
       }
     ]
   },
@@ -4386,9 +4386,9 @@ export const endpoints: Endpoint[] = [
       {
         "name": "url",
         "required": true,
-        "description": "A SoundCloud track link like https://soundcloud.com/<user>/<track>.",
+        "description": "A SoundCloud track link like https://soundcloud.com/<user>/<track>. Short links from the app work too, like https://on.soundcloud.com/<code>.",
         "maxLength": 2000,
-        "pattern": "^https?:\\/\\/(www\\.|m\\.)?soundcloud\\.com\\/[A-Za-z0-9_-]{1,100}\\/[A-Za-z0-9_-]{1,100}\\/?([?#]\\S*)?$"
+        "pattern": "^https?:\\/\\/((www\\.|m\\.)?soundcloud\\.com\\/[A-Za-z0-9_-]{1,255}\\/[A-Za-z0-9_-]{1,255}|on\\.soundcloud\\.com\\/[A-Za-z0-9_-]{4,40})\\/?([?#]\\S*)?$"
       }
     ]
   },
@@ -4403,9 +4403,9 @@ export const endpoints: Endpoint[] = [
       {
         "name": "url",
         "required": true,
-        "description": "A SoundCloud profile link like https://soundcloud.com/<user>.",
+        "description": "A SoundCloud profile link like https://soundcloud.com/<user>. Short links from the app work too, like https://on.soundcloud.com/<code>.",
         "maxLength": 2000,
-        "pattern": "^https?:\\/\\/(www\\.|m\\.)?soundcloud\\.com\\/[A-Za-z0-9_-]{1,100}\\/?([?#]\\S*)?$"
+        "pattern": "^https?:\\/\\/((www\\.|m\\.)?soundcloud\\.com\\/[A-Za-z0-9_-]{1,255}|on\\.soundcloud\\.com\\/[A-Za-z0-9_-]{4,40})\\/?([?#]\\S*)?$"
       },
       {
         "name": "cursor",
@@ -4427,9 +4427,9 @@ export const endpoints: Endpoint[] = [
       {
         "name": "url",
         "required": true,
-        "description": "A Spotify album link like https://open.spotify.com/album/<id>. The id alone or spotify:album:<id> works too.",
+        "description": "A Spotify album link like https://open.spotify.com/album/<id>. The id alone or spotify:album:<id> works too. Short links from the app work too, like https://spotify.link/<code>.",
         "maxLength": 2000,
-        "pattern": "^https:\\/\\/open\\.spotify\\.com\\/(intl-[a-z]{2}(-[a-z]{2})?\\/)?album\\/[A-Za-z0-9]{22}\\/?([?#]\\S*)?$|^(spotify:album:)?[A-Za-z0-9]{22}$"
+        "pattern": "^https:\\/\\/(open\\.spotify\\.com\\/(intl-[a-z]{2}(-[a-z]{2})?\\/)?album\\/[A-Za-z0-9]{22}|spotify\\.(app\\.)?link\\/[A-Za-z0-9_-]{4,40})\\/?([?#]\\S*)?$|^(spotify:album:)?[A-Za-z0-9]{22}$"
       }
     ]
   },
@@ -4444,9 +4444,9 @@ export const endpoints: Endpoint[] = [
       {
         "name": "url",
         "required": true,
-        "description": "A Spotify artist link like https://open.spotify.com/artist/<id>. The id alone or spotify:artist:<id> works too.",
+        "description": "A Spotify artist link like https://open.spotify.com/artist/<id>. The id alone or spotify:artist:<id> works too. Short links from the app work too, like https://spotify.link/<code>.",
         "maxLength": 2000,
-        "pattern": "^https:\\/\\/open\\.spotify\\.com\\/(intl-[a-z]{2}(-[a-z]{2})?\\/)?artist\\/[A-Za-z0-9]{22}\\/?([?#]\\S*)?$|^(spotify:artist:)?[A-Za-z0-9]{22}$"
+        "pattern": "^https:\\/\\/(open\\.spotify\\.com\\/(intl-[a-z]{2}(-[a-z]{2})?\\/)?artist\\/[A-Za-z0-9]{22}|spotify\\.(app\\.)?link\\/[A-Za-z0-9_-]{4,40})\\/?([?#]\\S*)?$|^(spotify:artist:)?[A-Za-z0-9]{22}$"
       }
     ]
   },
@@ -4461,9 +4461,9 @@ export const endpoints: Endpoint[] = [
       {
         "name": "url",
         "required": true,
-        "description": "A Spotify show link like https://open.spotify.com/show/<id>. The id alone or spotify:show:<id> works too.",
+        "description": "A Spotify show link like https://open.spotify.com/show/<id>. The id alone or spotify:show:<id> works too. Short links from the app work too, like https://spotify.link/<code>.",
         "maxLength": 2000,
-        "pattern": "^https:\\/\\/open\\.spotify\\.com\\/(intl-[a-z]{2}(-[a-z]{2})?\\/)?show\\/[A-Za-z0-9]{22}\\/?([?#]\\S*)?$|^(spotify:show:)?[A-Za-z0-9]{22}$"
+        "pattern": "^https:\\/\\/(open\\.spotify\\.com\\/(intl-[a-z]{2}(-[a-z]{2})?\\/)?show\\/[A-Za-z0-9]{22}|spotify\\.(app\\.)?link\\/[A-Za-z0-9_-]{4,40})\\/?([?#]\\S*)?$|^(spotify:show:)?[A-Za-z0-9]{22}$"
       },
       {
         "name": "offset",
@@ -4485,9 +4485,9 @@ export const endpoints: Endpoint[] = [
       {
         "name": "url",
         "required": true,
-        "description": "A Spotify playlist link like https://open.spotify.com/playlist/<id>. The id alone or spotify:playlist:<id> works too.",
+        "description": "A Spotify playlist link like https://open.spotify.com/playlist/<id>. The id alone or spotify:playlist:<id> works too. Short links from the app work too, like https://spotify.link/<code>.",
         "maxLength": 2000,
-        "pattern": "^https:\\/\\/open\\.spotify\\.com\\/(intl-[a-z]{2}(-[a-z]{2})?\\/)?playlist\\/[A-Za-z0-9]{22}\\/?([?#]\\S*)?$|^(spotify:playlist:)?[A-Za-z0-9]{22}$"
+        "pattern": "^https:\\/\\/(open\\.spotify\\.com\\/(intl-[a-z]{2}(-[a-z]{2})?\\/)?playlist\\/[A-Za-z0-9]{22}|spotify\\.(app\\.)?link\\/[A-Za-z0-9_-]{4,40})\\/?([?#]\\S*)?$|^(spotify:playlist:)?[A-Za-z0-9]{22}$"
       },
       {
         "name": "offset",
@@ -4509,9 +4509,9 @@ export const endpoints: Endpoint[] = [
       {
         "name": "url",
         "required": true,
-        "description": "A Spotify show link like https://open.spotify.com/show/<id>. The id alone or spotify:show:<id> works too.",
+        "description": "A Spotify show link like https://open.spotify.com/show/<id>. The id alone or spotify:show:<id> works too. Short links from the app work too, like https://spotify.link/<code>.",
         "maxLength": 2000,
-        "pattern": "^https:\\/\\/open\\.spotify\\.com\\/(intl-[a-z]{2}(-[a-z]{2})?\\/)?show\\/[A-Za-z0-9]{22}\\/?([?#]\\S*)?$|^(spotify:show:)?[A-Za-z0-9]{22}$"
+        "pattern": "^https:\\/\\/(open\\.spotify\\.com\\/(intl-[a-z]{2}(-[a-z]{2})?\\/)?show\\/[A-Za-z0-9]{22}|spotify\\.(app\\.)?link\\/[A-Za-z0-9_-]{4,40})\\/?([?#]\\S*)?$|^(spotify:show:)?[A-Za-z0-9]{22}$"
       }
     ]
   },
@@ -4557,9 +4557,9 @@ export const endpoints: Endpoint[] = [
       {
         "name": "url",
         "required": true,
-        "description": "A Spotify track link like https://open.spotify.com/track/<id>. The id alone or spotify:track:<id> works too.",
+        "description": "A Spotify track link like https://open.spotify.com/track/<id>. The id alone or spotify:track:<id> works too. Short links from the app work too, like https://spotify.link/<code>.",
         "maxLength": 2000,
-        "pattern": "^https:\\/\\/open\\.spotify\\.com\\/(intl-[a-z]{2}(-[a-z]{2})?\\/)?track\\/[A-Za-z0-9]{22}\\/?([?#]\\S*)?$|^(spotify:track:)?[A-Za-z0-9]{22}$"
+        "pattern": "^https:\\/\\/(open\\.spotify\\.com\\/(intl-[a-z]{2}(-[a-z]{2})?\\/)?track\\/[A-Za-z0-9]{22}|spotify\\.(app\\.)?link\\/[A-Za-z0-9_-]{4,40})\\/?([?#]\\S*)?$|^(spotify:track:)?[A-Za-z0-9]{22}$"
       }
     ]
   },
@@ -5183,9 +5183,9 @@ export const endpoints: Endpoint[] = [
       {
         "name": "url",
         "required": true,
-        "description": "A Twitch clip link: https://clips.twitch.tv/<slug> or https://www.twitch.tv/<channel>/clip/<slug>.",
+        "description": "A Twitch clip link: https://clips.twitch.tv/<slug>, https://www.twitch.tv/<channel>/clip/<slug> or https://m.twitch.tv/clip/<slug>.",
         "maxLength": 2000,
-        "pattern": "^(https?:\\/\\/clips\\.twitch\\.tv\\/\\S+|https?:\\/\\/(www\\.|m\\.)?twitch\\.tv\\/[^\\s/?#]+\\/clip\\/[A-Za-z0-9_-]{1,100}\\/?([?#]\\S*)?)$"
+        "pattern": "^(https?:\\/\\/clips\\.twitch\\.tv\\/\\S+|https?:\\/\\/m\\.twitch\\.tv\\/clip\\/[A-Za-z0-9_-]{1,100}\\/?([?#]\\S*)?|https?:\\/\\/(www\\.|m\\.)?twitch\\.tv\\/[^\\s/?#]+\\/clip\\/[A-Za-z0-9_-]{1,100}\\/?([?#]\\S*)?)$"
       }
     ]
   },
