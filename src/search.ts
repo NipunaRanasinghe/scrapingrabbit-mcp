@@ -42,20 +42,15 @@ const unknownEndpoint = (name: string) => failure(`Unknown endpoint: ${name}. No
 
 type Values = Record<string, string | number | boolean>;
 
-/** Every parameter is a text in the URL, so 2 and "2" are the same. */
-const asText = (given: Values) => Object.fromEntries(Object.entries(given).map(([name, value]) => [name, String(value)]));
 /** The caller's own words in a refusal, cut so that they cannot fill the context. */
 const brief = (text: string) => (text.length > 300 ? `${firstUnits(text, 300)}...` : text);
 
 /**
- * What is wrong with the arguments, or null. The rules are the ones of the endpoint's own tool. Two more things would be
- * a paid call with the wrong answer: a parameter name that does not exist, and a long id sent as a number, which has
- * lost its last digits before it gets here (7391234567890123456 arrives as 7391234567890124000).
+ * What is wrong with the arguments, or null. The rules are the ones of the endpoint's own tool. One more thing would be
+ * a paid call with the wrong answer: a parameter name that does not exist.
  */
 function problemWith(shape: Record<string, z.ZodTypeAny>, given: Values): string | null {
-  const rounded = Object.keys(given).filter((name) => Number.isInteger(given[name]) && !Number.isSafeInteger(given[name]));
-  if (rounded.length > 0) return `${rounded.join(", ")}: this number is too long to arrive exactly. Send it as text, in quotes`;
-  const checked = z.strictObject(shape).safeParse(asText(given));
+  const checked = z.strictObject(shape).safeParse(given);
   if (checked.success) return null;
   return checked.error.issues.map((issue) => `${issue.path.length > 0 ? `${issue.path.join(".")}: ` : ""}${issue.message}`).join("; ");
 }
@@ -124,7 +119,7 @@ export function registerSearchTools(server: McpServer, inputShape: (endpoint: En
         const allowed = endpoint.params.map((param) => (param.required ? `${param.name} (required)` : param.name)).join(", ") || "none";
         return failure(`Wrong arguments for ${name}: ${brief(problem)}. Nothing was called. Parameters: ${allowed}.`);
       }
-      return call(endpoint, asText(given));
+      return call(endpoint, given);
     },
   );
 }
