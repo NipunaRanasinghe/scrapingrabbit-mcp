@@ -585,6 +585,64 @@ export const endpoints: Endpoint[] = [
     ]
   },
   {
+    "name": "bilibili_popular",
+    "path": "/bilibili/popular",
+    "group": "bilibili",
+    "title": "Bilibili Popular Videos API",
+    "description": "Bilibili's popular list, 20 videos a page, with title, uploader, category, length, publish date, thumbnail, views, likes, coins, favorites, shares, comments, danmaku and why it is popular. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. next_page is null on the last page.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "page",
+        "required": false,
+        "description": "Page of the popular list, 1 to 20. Defaults to 1.",
+        "maxLength": null,
+        "pattern": null
+      }
+    ]
+  },
+  {
+    "name": "bilibili_search",
+    "path": "/bilibili/search",
+    "group": "bilibili",
+    "title": "Bilibili Video Search API",
+    "description": "Bilibili videos for a search, 20 a page, with title, uploader, length, publish date, tags, views, danmaku, favorites and comments, plus the total count. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Titles come back without Bilibili's search highlighting. Bilibili caps the total count at 1,000.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Search words, up to 100 characters.",
+        "maxLength": 100,
+        "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f]+$"
+      },
+      {
+        "name": "page",
+        "required": false,
+        "description": "Results page, 1 to 50. Defaults to 1.",
+        "maxLength": null,
+        "pattern": null
+      }
+    ]
+  },
+  {
+    "name": "bilibili_video",
+    "path": "/bilibili/video",
+    "group": "bilibili",
+    "title": "Bilibili Video API",
+    "description": "One Bilibili video: title, description, length, publish date, thumbnail, number of parts, uploader, and views, likes, coins, favorites, shares, comments and danmaku. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). An unknown id is a 404, which is not charged.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "video",
+        "required": true,
+        "description": "A BV id like BV17x411w7KC, an av id like av170001, or a bilibili.com/video/ link.",
+        "maxLength": 200,
+        "pattern": "^((BV[A-Za-z0-9]{10}|([aA][vV])?\\d{1,20})|https?:\\/\\/(www\\.|m\\.)?bilibili\\.com\\/video\\/(BV[A-Za-z0-9]{10}|([aA][vV])?\\d{1,20})([/?#]\\S*)?)$"
+      }
+    ]
+  },
+  {
     "name": "bluesky_post",
     "path": "/bluesky/post",
     "group": "bluesky",
@@ -612,9 +670,9 @@ export const endpoints: Endpoint[] = [
       {
         "name": "handle",
         "required": true,
-        "description": "A Bluesky handle like bsky.app (a leading @ is fine) or a did:plc identifier.",
-        "maxLength": 253,
-        "pattern": "^@?[A-Za-z0-9][A-Za-z0-9.:-]{0,252}$"
+        "description": "A Bluesky handle like bsky.app (a leading @ is fine), a profile link like https://bsky.app/profile/bsky.app or a did:plc identifier.",
+        "maxLength": 300,
+        "pattern": null
       },
       {
         "name": "cursor",
@@ -636,9 +694,9 @@ export const endpoints: Endpoint[] = [
       {
         "name": "handle",
         "required": true,
-        "description": "A Bluesky handle like bsky.app (a leading @ is fine) or a did:plc identifier.",
-        "maxLength": 253,
-        "pattern": "^@?[A-Za-z0-9][A-Za-z0-9.:-]{0,252}$"
+        "description": "A Bluesky handle like bsky.app (a leading @ is fine), a profile link like https://bsky.app/profile/bsky.app or a did:plc identifier.",
+        "maxLength": 300,
+        "pattern": null
       }
     ]
   },
@@ -722,7 +780,7 @@ export const endpoints: Endpoint[] = [
     "path": "/cosmos/search",
     "group": "cosmos",
     "title": "Cosmos Search API",
-    "description": "Search Cosmos posts by keyword, 40 per page, with owner, caption, source link and author, and images or video. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Posts carry the owner's username and, when Cosmos knows it, the original source link and author. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits.",
+    "description": "Search Cosmos posts by keyword, 40 per page, with owner, caption, source link and author, and images or video. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Cosmos caps the total count at 500: total_capped is then true, and the real number is not known. Posts carry the owner's username and, when Cosmos knows it, the original source link and author. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits.",
     "credits": 10,
     "params": [
       {
@@ -810,6 +868,167 @@ export const endpoints: Endpoint[] = [
         "description": "The creator's handle (a leading @ is fine), or a link to their profile. For YouTube, a channel id, @handle or channel link.",
         "maxLength": 300,
         "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f\\s]+$"
+      }
+    ]
+  },
+  {
+    "name": "dailymotion_search",
+    "path": "/dailymotion/search",
+    "group": "dailymotion",
+    "title": "Dailymotion Video Search API",
+    "description": "Dailymotion videos for a search with title, description, channel, views, likes, length, publish date, category, tags, language and thumbnail, plus the total count. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Dailymotion caps the total count at 1,000: total_capped is then true, and the real number is not known. has_more says whether another page exists. Dailymotion serves at most the first 1,000 results (page times limit up to 1,000).",
+    "credits": 10,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Search words, up to 200 characters.",
+        "maxLength": 200,
+        "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f]+$"
+      },
+      {
+        "name": "sort",
+        "required": false,
+        "description": "Most relevant, newest, most viewed or trending first. Defaults to relevance.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "page",
+        "required": false,
+        "description": "Results page, 1 to 50. Defaults to 1.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "limit",
+        "required": false,
+        "description": "Videos per page, 1 to 100. Defaults to 20.",
+        "maxLength": null,
+        "pattern": null
+      }
+    ]
+  },
+  {
+    "name": "dailymotion_user",
+    "path": "/dailymotion/user",
+    "group": "dailymotion",
+    "title": "Dailymotion Channel API",
+    "description": "A Dailymotion channel: name, description, followers, video count, total views, country, creation date, avatar and its 10 latest videos. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). An unknown channel is a 404, which is not charged.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "username",
+        "required": true,
+        "description": "A Dailymotion channel name like france24, or a https://www.dailymotion.com/<name> link.",
+        "maxLength": 90,
+        "pattern": "^(https:\\/\\/www\\.dailymotion\\.com\\/)?[A-Za-z0-9_-]{2,60}\\/?$"
+      }
+    ]
+  },
+  {
+    "name": "dailymotion_video",
+    "path": "/dailymotion/video",
+    "group": "dailymotion",
+    "title": "Dailymotion Video API",
+    "description": "One Dailymotion video: title, description, channel, views, likes, length, publish date, category, tags, language and thumbnail. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). An unknown video is a 404, which is not charged.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "id",
+        "required": true,
+        "description": "A video id like xa3xhrg, or a dailymotion.com/video/ or dai.ly link.",
+        "maxLength": 300,
+        "pattern": "^(https:\\/\\/([wW][wW][wW]\\.[dD][aA][iI][lL][yY][mM][oO][tT][iI][oO][nN]\\.[cC][oO][mM]\\/[vV][iI][dD][eE][oO]\\/|[dD][aA][iI]\\.[lL][yY]\\/))?[xX][A-Za-z0-9]{4,12}([/?]\\S*)?$"
+      }
+    ]
+  },
+  {
+    "name": "deezer_album",
+    "path": "/deezer/album",
+    "group": "deezer",
+    "title": "Deezer Album API",
+    "description": "One Deezer album: title, UPC, artist, label, release date, type, genres, length, fans, explicit flag, cover and its tracks. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). An unknown album is a 404, which is not charged. preview_url is Deezer's 30-second preview, a signed link that expires after a while.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "id",
+        "required": true,
+        "description": "An album id like 302127, or a deezer.com/album/<id> link.",
+        "maxLength": 300,
+        "pattern": "^(https:\\/\\/(www\\.)?deezer\\.com\\/([a-z]{2}\\/)?album\\/)?\\d{1,15}([/?]\\S*)?$"
+      }
+    ]
+  },
+  {
+    "name": "deezer_artist",
+    "path": "/deezer/artist",
+    "group": "deezer",
+    "title": "Deezer Artist API",
+    "description": "One Deezer artist: name, fans, album count, picture and their 10 top tracks. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). An unknown artist is a 404, which is not charged. preview_url is Deezer's 30-second preview, a signed link that expires after a while.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "id",
+        "required": true,
+        "description": "An artist id like 27, or a deezer.com/artist/<id> link.",
+        "maxLength": 300,
+        "pattern": "^(https:\\/\\/(www\\.)?deezer\\.com\\/([a-z]{2}\\/)?artist\\/)?\\d{1,15}([/?]\\S*)?$"
+      }
+    ]
+  },
+  {
+    "name": "deezer_search",
+    "path": "/deezer/search",
+    "group": "deezer",
+    "title": "Deezer Search API",
+    "description": "Deezer tracks, artists, albums or playlists for a search, with the total count. Tracks come with length, rank, explicit flag, preview, artist and album; artists with fans and album count; albums with artist and track count. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). next_index is the index for the next call, null on the last one. Deezer stops counting at about 300. total_capped is true from 250 on, because the real number may be higher. It is false when the answer holds every result Deezer returns for the search, and null when nothing in it tells. A search with no match answers an empty list. preview_url is Deezer's 30-second preview, a signed link that expires after a while.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Search words, up to 200 characters.",
+        "maxLength": 200,
+        "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f]+$"
+      },
+      {
+        "name": "type",
+        "required": false,
+        "description": "What to search: track, artist, album or playlist. Defaults to track.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "limit",
+        "required": false,
+        "description": "Results per call, 1 to 100. Defaults to 25.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "index",
+        "required": false,
+        "description": "How many results to skip, 0 to 2,000. Defaults to 0.",
+        "maxLength": null,
+        "pattern": null
+      }
+    ]
+  },
+  {
+    "name": "deezer_track",
+    "path": "/deezer/track",
+    "group": "deezer",
+    "title": "Deezer Track API",
+    "description": "One Deezer track: title, length, ISRC, BPM, release date, explicit flag, rank, preview, artist, album with cover, and contributors with their roles. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). An unknown track is a 404, which is not charged. preview_url is Deezer's 30-second preview, a signed link that expires after a while.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "id",
+        "required": true,
+        "description": "A track id like 3135556, or a deezer.com/track/<id> link.",
+        "maxLength": 300,
+        "pattern": "^(https:\\/\\/(www\\.)?deezer\\.com\\/([a-z]{2}\\/)?track\\/)?\\d{1,15}([/?]\\S*)?$"
       }
     ]
   },
@@ -1130,7 +1349,7 @@ export const endpoints: Endpoint[] = [
       {
         "name": "url",
         "required": false,
-        "description": "A Facebook video or reel link (facebook.com/reel/<id>, /watch/?v=<id>, /<page>/videos/<id>) or the numeric video id. Share links (fb.watch, /share/) are not supported.",
+        "description": "A Facebook video or reel link (facebook.com/reel/<id>, /watch/?v=<id>, /<page>/videos/<id>), a link from the Share button (facebook.com/share/r/, /share/v/ or fb.watch) or the numeric video id.",
         "maxLength": 300,
         "pattern": null
       },
@@ -1509,14 +1728,14 @@ export const endpoints: Endpoint[] = [
       {
         "name": "outbound_date",
         "required": true,
-        "description": "Departure date, YYYY-MM-DD, from today to a year ahead.",
+        "description": "Departure date, YYYY-MM-DD, from today to 330 days ahead.",
         "maxLength": 10,
         "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
       },
       {
         "name": "return_date",
         "required": false,
-        "description": "Return date for a round trip, YYYY-MM-DD, on or after outbound_date. Leave out for one way.",
+        "description": "Return date for a round trip, YYYY-MM-DD, on or after outbound_date and at most 330 days ahead. Leave out for one way.",
         "maxLength": 10,
         "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
       },
@@ -2729,13 +2948,13 @@ export const endpoints: Endpoint[] = [
     "path": "/instagram/profile/id",
     "group": "instagram",
     "title": "Instagram Profile by ID API",
-    "description": "A public Instagram account looked up by its numeric user id: username, name, bio and links, profile picture, followers, following, post count, verified and private flags, and highlight count. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The answer matches the Instagram profile endpoint's, so a username can be read from an id. An unknown id is a 404. When Instagram rate-limits every exit we try, the answer is a 502 UPSTREAM_ERROR, which is not charged.",
+    "description": "A public Instagram account looked up by its numeric user id: username, name, bio and links, profile picture, followers, following, post count, verified and private flags, highlight count, and up to 6 newest posts. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The answer matches the Instagram profile endpoint's, so a username can be read from an id. recentPosts is an empty list when the account has no posts, and null when they could not be read or the account is private. An unknown id is a 404. When Instagram rate-limits every exit we try, the answer is a 502 UPSTREAM_ERROR, which is not charged.",
     "credits": 10,
     "params": [
       {
         "name": "id",
         "required": true,
-        "description": "A numeric Instagram user id like 13460080 (the id field on other Instagram answers).",
+        "description": "A numeric Instagram user id like 528817151 (the id field on other Instagram answers).",
         "maxLength": 25,
         "pattern": "^[1-9]\\d{0,24}$"
       }
@@ -2746,7 +2965,7 @@ export const endpoints: Endpoint[] = [
     "path": "/instagram/profile/embed",
     "group": "instagram",
     "title": "Instagram Profile Embed API",
-    "description": "A public account's embed widget data: name, followers, post count, verified flag, story flag and its 6 newest posts with likes, comments and dates. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). An unknown or hidden account is a 404. When Instagram rate-limits every exit we try, the answer is a 502 UPSTREAM_ERROR, which is not charged.",
+    "description": "A public account's embed widget data: name, followers, post count, verified flag, story flag and up to 6 newest posts with likes, comments and dates. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). recent_posts is null when Instagram sends no list or the posts belong to a private account. An unknown or hidden account is a 404. When Instagram rate-limits every exit we try, the answer is a 502 UPSTREAM_ERROR, which is not charged.",
     "credits": 10,
     "params": [
       {
@@ -2763,7 +2982,7 @@ export const endpoints: Endpoint[] = [
     "path": "/instagram/profile",
     "group": "instagram",
     "title": "Instagram Profile API",
-    "description": "View the public stats, bio and links of an Instagram profile. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public information is returned. Private accounts show their public header only. Counts are a snapshot and can differ slightly from the app.",
+    "description": "See a public Instagram profile and its newest posts without an account. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). recentPosts holds up to 6 of the newest posts, each with type, caption, likes, comments, date (taken_at), link and thumbnail. It is an empty list when the account has no posts, and null when the posts could not be read or the account is private. Picture addresses come from Instagram's own servers and expire after a few days. Save the picture if you need to keep it. Only public information is returned. Private accounts show their public header only. Counts are a snapshot and can differ slightly from the app.",
     "credits": 10,
     "params": [
       {
@@ -2796,6 +3015,30 @@ export const endpoints: Endpoint[] = [
         "description": "The next_cursor from the previous page.",
         "maxLength": 400,
         "pattern": "^[A-Za-z0-9_=-]{10,400}$"
+      }
+    ]
+  },
+  {
+    "name": "instagram_reels_trending",
+    "path": "/instagram/reels/trending",
+    "group": "instagram",
+    "title": "Instagram Trending Reels API",
+    "description": "The trending reels Instagram shows logged-out visitors in a country, 12 a page: id, shortcode, link, caption, time, creator, video and thumbnail links, size, likes, comments and audio type. Costs 100 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). About 50 reels in all over 5 pages; next_cursor is null on the last page. The feed has no play counts. Fetched through residential proxies in the chosen country on our side, which is why this costs more than the other Instagram endpoints. Each page is one call, charged separately.",
+    "credits": 100,
+    "params": [
+      {
+        "name": "country",
+        "required": false,
+        "description": "Two-letter code of the country whose feed to read: us, ca, mx, br, ar, cl, co, pe, gb, ie, fr, de, nl, be, lu, ch, at, it, es, pt, se, no, dk, fi, pl, cz, sk, hu, ro, bg, gr, hr, si, rs, ua, lt, lv, ee, tr, il, ae, sa, eg, ma, za, ng, ke, in, pk, bd, lk, jp, kr, tw, hk, sg, my, th, vn, ph, id, au, nz. Defaults to us.",
+        "maxLength": 2,
+        "pattern": "^([uU][sS]|[cC][aA]|[mM][xX]|[bB][rR]|[aA][rR]|[cC][lL]|[cC][oO]|[pP][eE]|[gG][bB]|[iI][eE]|[fF][rR]|[dD][eE]|[nN][lL]|[bB][eE]|[lL][uU]|[cC][hH]|[aA][tT]|[iI][tT]|[eE][sS]|[pP][tT]|[sS][eE]|[nN][oO]|[dD][kK]|[fF][iI]|[pP][lL]|[cC][zZ]|[sS][kK]|[hH][uU]|[rR][oO]|[bB][gG]|[gG][rR]|[hH][rR]|[sS][iI]|[rR][sS]|[uU][aA]|[lL][tT]|[lL][vV]|[eE][eE]|[tT][rR]|[iI][lL]|[aA][eE]|[sS][aA]|[eE][gG]|[mM][aA]|[zZ][aA]|[nN][gG]|[kK][eE]|[iI][nN]|[pP][kK]|[bB][dD]|[lL][kK]|[jJ][pP]|[kK][rR]|[tT][wW]|[hH][kK]|[sS][gG]|[mM][yY]|[tT][hH]|[vV][nN]|[pP][hH]|[iI][dD]|[aA][uU]|[nN][zZ])$"
+      },
+      {
+        "name": "cursor",
+        "required": false,
+        "description": "The next_cursor from the previous page (send the same country with it).",
+        "maxLength": 2000,
+        "pattern": "^[A-Za-z0-9_=-]{20,2000}$"
       }
     ]
   },
@@ -2865,6 +3108,95 @@ export const endpoints: Endpoint[] = [
         "description": "The next_cursor of the previous page, for the next page.",
         "maxLength": 300,
         "pattern": null
+      }
+    ]
+  },
+  {
+    "name": "kick_channel",
+    "path": "/kick/channel",
+    "group": "kick",
+    "title": "Kick Channel API",
+    "description": "A Kick channel: name, bio, followers, verified and banned flags, avatar, social links, whether it is live (with title, viewers, start time, language and categories) and recent categories. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). An unknown channel is a 404, which is not charged.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "channel",
+        "required": true,
+        "description": "A Kick channel name like xqc, or a kick.com/<name> link.",
+        "maxLength": 70,
+        "pattern": "^(https:\\/\\/(www\\.)?kick\\.com\\/)?[A-Za-z0-9_-]{2,40}\\/?$"
+      }
+    ]
+  },
+  {
+    "name": "kick_clip",
+    "path": "/kick/clip",
+    "group": "kick",
+    "title": "Kick Clip API",
+    "description": "One Kick clip: title, channel, creator, category, views, length, date, mature flag, thumbnail and video link (HLS). Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). An unknown clip is a 404, which is not charged.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "clip",
+        "required": true,
+        "description": "A Kick clip id like clip_01HENP2EGF195T4FFNH472YEEK, or a kick.com/<channel>/clips/<id> link.",
+        "maxLength": 300,
+        "pattern": "^(clip_[A-Z0-9]{20,40}|https:\\/\\/(www\\.)?kick\\.com\\/[A-Za-z0-9_-]{2,40}\\/clips\\/clip_[A-Z0-9]{20,40}([/?#]\\S*)?)$"
+      }
+    ]
+  },
+  {
+    "name": "kick_clips",
+    "path": "/kick/clips",
+    "group": "kick",
+    "title": "Kick Clips API",
+    "description": "A Kick channel's clips, 20 a page, by views or date over a day, week, month or all time, with title, creator, category, views, length, date, thumbnail and video link. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. next_cursor is null on the last page. An unknown channel is a 404, which is not charged.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "channel",
+        "required": true,
+        "description": "A Kick channel name like xqc, or a kick.com/<name> link.",
+        "maxLength": 70,
+        "pattern": "^(https:\\/\\/(www\\.)?kick\\.com\\/)?[A-Za-z0-9_-]{2,40}\\/?$"
+      },
+      {
+        "name": "sort",
+        "required": false,
+        "description": "Most viewed or newest first. Defaults to view.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "time",
+        "required": false,
+        "description": "Clips from the last day, week, month, or all time. Defaults to all.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "cursor",
+        "required": false,
+        "description": "The next_cursor from the previous page with the same sort, sent back unchanged (URL-encode it).",
+        "maxLength": 160,
+        "pattern": "^eyJ[A-Za-z0-9]{20,150}={0,2}$"
+      }
+    ]
+  },
+  {
+    "name": "kick_videos",
+    "path": "/kick/videos",
+    "group": "kick",
+    "title": "Kick Past Broadcasts API",
+    "description": "A Kick channel's past broadcasts with title, start time, length, views, peak viewers, language and categories. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Kick returns every saved broadcast in one answer; there is no paging. An unknown channel is a 404, which is not charged.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "channel",
+        "required": true,
+        "description": "A Kick channel name like xqc, or a kick.com/<name> link.",
+        "maxLength": 70,
+        "pattern": "^(https:\\/\\/(www\\.)?kick\\.com\\/)?[A-Za-z0-9_-]{2,40}\\/?$"
       }
     ]
   },
@@ -3343,7 +3675,7 @@ export const endpoints: Endpoint[] = [
         "required": true,
         "description": "A Pinterest board link like https://www.pinterest.com/<username>/<board>/.",
         "maxLength": 2000,
-        "pattern": "^https?:\\/\\/([a-z]{2}\\.|www\\.)?pinterest\\.com\\/[A-Za-z0-9_]{1,30}\\/[A-Za-z0-9%._-]{1,200}\\/?([?#]\\S*)?$"
+        "pattern": "^https?:\\/\\/([a-z]{2}\\.|www\\.)?pinterest\\.(com|[a-z]{2}|co\\.[a-z]{2}|com\\.[a-z]{2})\\/[A-Za-z0-9_]{1,30}\\/[A-Za-z0-9%._-]{1,200}\\/?([?#]\\S*)?$"
       },
       {
         "name": "cursor",
@@ -3389,9 +3721,9 @@ export const endpoints: Endpoint[] = [
       {
         "name": "url",
         "required": true,
-        "description": "A Pinterest pin link like https://www.pinterest.com/pin/<id>/.",
+        "description": "A Pinterest pin link like https://www.pinterest.com/pin/<id>/, a pin.it link from the app, or the pin's number.",
         "maxLength": 2000,
-        "pattern": "^https?:\\/\\/([a-z]{2}\\.|www\\.)?pinterest\\.com\\/pin\\/\\d{1,25}\\/?([?#]\\S*)?$"
+        "pattern": "^(\\d{1,25}$|(https?:\\/\\/pin\\.it\\/[A-Za-z0-9_-]{4,40}|https?:\\/\\/([a-z]{2}\\.|www\\.)?pinterest\\.(com|[a-z]{2}|co\\.[a-z]{2}|com\\.[a-z]{2})\\/pin\\/([^/?#\\s]*--)?\\d{1,25}(\\/sent)?)\\/?([?#]\\S*)?$)"
       }
     ]
   },
@@ -3449,7 +3781,7 @@ export const endpoints: Endpoint[] = [
         "required": true,
         "description": "A Pinterest topic link like https://www.pinterest.com/ideas/<name>/<id>/.",
         "maxLength": 2000,
-        "pattern": "^https?:\\/\\/([a-z]{2}\\.|www\\.)?pinterest\\.com\\/ideas\\/[A-Za-z0-9%._-]{1,200}\\/\\d{1,20}\\/?([?#]\\S*)?$"
+        "pattern": "^https?:\\/\\/([a-z]{2}\\.|www\\.)?pinterest\\.(com|[a-z]{2}|co\\.[a-z]{2}|com\\.[a-z]{2})\\/ideas\\/[A-Za-z0-9%._-]{1,200}\\/\\d{1,20}\\/?([?#]\\S*)?$"
       }
     ]
   },
@@ -3496,6 +3828,54 @@ export const endpoints: Endpoint[] = [
         "name": "page",
         "required": false,
         "description": "Which page of videos, from 1. Defaults to 1.",
+        "maxLength": null,
+        "pattern": null
+      }
+    ]
+  },
+  {
+    "name": "rumble_comments",
+    "path": "/rumble/comments",
+    "group": "rumble",
+    "title": "Rumble Comments API",
+    "description": "The comments and replies Rumble shows on a video, with author, time, text, likes, reply count and the comment each reply answers. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). One call returns every comment Rumble sends for the video (not always all of them); there is no paging. Some channels show comments only to signed-in visitors, so their videos cannot be read: the call fails with a 502 UPSTREAM_ERROR and is not charged. An unknown video is a 404, which is not charged.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "url",
+        "required": true,
+        "description": "A Rumble video link like https://rumble.com/v<id>-<title>.html.",
+        "maxLength": 2000,
+        "pattern": "^https:\\/\\/([wW][wW][wW]\\.)?[rR][uU][mM][bB][lL][eE]\\.[cC][oO][mM]\\/v[a-z0-9]{4,12}(-[A-Za-z0-9._-]*)?\\.html([?#]\\S*)?$"
+      }
+    ]
+  },
+  {
+    "name": "rumble_search",
+    "path": "/rumble/search",
+    "group": "rumble",
+    "title": "Rumble Video Search API",
+    "description": "Rumble videos for a search, 50 a page, with title, channel, followers, length, views, likes, dislikes, comments, upload date, thumbnail and short and live flags. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. next_page is null on the last page.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Search words, up to 100 characters.",
+        "maxLength": 100,
+        "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f]+$"
+      },
+      {
+        "name": "sort",
+        "required": false,
+        "description": "Most relevant, newest or most viewed first. Defaults to relevance.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "page",
+        "required": false,
+        "description": "Results page, 1 to 40. Defaults to 1.",
         "maxLength": null,
         "pattern": null
       }
@@ -3743,6 +4123,92 @@ export const endpoints: Endpoint[] = [
     ]
   },
   {
+    "name": "shopify_collections",
+    "path": "/shopify/collections",
+    "group": "shopify",
+    "title": "Shopify Store Collections API",
+    "description": "The collections of a Shopify store: title, handle, product count, last update and link, up to 250 a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. A site without a public product feed (not a Shopify store, or a store that switched the feed off) is a 404 or a 502 UPSTREAM_ERROR, depending on what the site answers; a store that blocks us is a 502. None of them is charged. Fetched through US residential exits on our side; the store's own domain is the only site read.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "store",
+        "required": true,
+        "description": "A Shopify store's domain like allbirds.com (a link to it works too). IP addresses and ports are refused.",
+        "maxLength": 300,
+        "pattern": null
+      },
+      {
+        "name": "page",
+        "required": false,
+        "description": "Results page, 1 to 20. Defaults to 1.",
+        "maxLength": null,
+        "pattern": null
+      }
+    ]
+  },
+  {
+    "name": "shopify_product",
+    "path": "/shopify/product",
+    "group": "shopify",
+    "title": "Shopify Product API",
+    "description": "One product of a Shopify store by its handle or link: price range, availability, images, options, variants and the description HTML. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send store and handle, or url. An unknown handle is a 404, which is not charged. A price is null when the store sends none. A site without a public product feed (not a Shopify store, or a store that switched the feed off) is a 404 or a 502 UPSTREAM_ERROR, depending on what the site answers; a store that blocks us is a 502. None of them is charged. Fetched through US residential exits on our side; the store's own domain is the only site read.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "store",
+        "required": false,
+        "description": "A Shopify store's domain like allbirds.com (a link to it works too). IP addresses and ports are refused.",
+        "maxLength": 300,
+        "pattern": null
+      },
+      {
+        "name": "handle",
+        "required": false,
+        "description": "The product handle, the part after /products/ in its link.",
+        "maxLength": 255,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9-]{0,254}$"
+      },
+      {
+        "name": "url",
+        "required": false,
+        "description": "Instead of store and handle: the product link, https://<store>/products/<handle>.",
+        "maxLength": 300,
+        "pattern": null
+      }
+    ]
+  },
+  {
+    "name": "shopify_products",
+    "path": "/shopify/products",
+    "group": "shopify",
+    "title": "Shopify Store Products API",
+    "description": "Products of a Shopify store from its public product feed: title, vendor, type, tags, price range, availability, dates, images, options and variants with SKU, price and compare-at price. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. A price is null when the store sends none. A site without a public product feed (not a Shopify store, or a store that switched the feed off) is a 404 or a 502 UPSTREAM_ERROR, depending on what the site answers; a store that blocks us is a 502. None of them is charged. Fetched through US residential exits on our side; the store's own domain is the only site read.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "store",
+        "required": true,
+        "description": "A Shopify store's domain like allbirds.com (a link to it works too). IP addresses and ports are refused.",
+        "maxLength": 300,
+        "pattern": null
+      },
+      {
+        "name": "page",
+        "required": false,
+        "description": "Results page, 1 to 100. Defaults to 1.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "limit",
+        "required": false,
+        "description": "Products per page, 1 to 250. Defaults to 50.",
+        "maxLength": null,
+        "pattern": null
+      }
+    ]
+  },
+  {
     "name": "shopify_store",
     "path": "/shopify/store",
     "group": "shopify",
@@ -3961,9 +4427,9 @@ export const endpoints: Endpoint[] = [
       {
         "name": "url",
         "required": true,
-        "description": "A Spotify album link like https://open.spotify.com/album/<id>.",
+        "description": "A Spotify album link like https://open.spotify.com/album/<id>. The id alone or spotify:album:<id> works too.",
         "maxLength": 2000,
-        "pattern": "^https:\\/\\/open\\.spotify\\.com\\/(intl-[a-z]{2}(-[a-z]{2})?\\/)?album\\/[A-Za-z0-9]{22}\\/?([?#]\\S*)?$"
+        "pattern": "^https:\\/\\/open\\.spotify\\.com\\/(intl-[a-z]{2}(-[a-z]{2})?\\/)?album\\/[A-Za-z0-9]{22}\\/?([?#]\\S*)?$|^(spotify:album:)?[A-Za-z0-9]{22}$"
       }
     ]
   },
@@ -3978,9 +4444,9 @@ export const endpoints: Endpoint[] = [
       {
         "name": "url",
         "required": true,
-        "description": "A Spotify artist link like https://open.spotify.com/artist/<id>.",
+        "description": "A Spotify artist link like https://open.spotify.com/artist/<id>. The id alone or spotify:artist:<id> works too.",
         "maxLength": 2000,
-        "pattern": "^https:\\/\\/open\\.spotify\\.com\\/(intl-[a-z]{2}(-[a-z]{2})?\\/)?artist\\/[A-Za-z0-9]{22}\\/?([?#]\\S*)?$"
+        "pattern": "^https:\\/\\/open\\.spotify\\.com\\/(intl-[a-z]{2}(-[a-z]{2})?\\/)?artist\\/[A-Za-z0-9]{22}\\/?([?#]\\S*)?$|^(spotify:artist:)?[A-Za-z0-9]{22}$"
       }
     ]
   },
@@ -3995,9 +4461,9 @@ export const endpoints: Endpoint[] = [
       {
         "name": "url",
         "required": true,
-        "description": "A Spotify show link like https://open.spotify.com/show/<id>.",
+        "description": "A Spotify show link like https://open.spotify.com/show/<id>. The id alone or spotify:show:<id> works too.",
         "maxLength": 2000,
-        "pattern": "^https:\\/\\/open\\.spotify\\.com\\/(intl-[a-z]{2}(-[a-z]{2})?\\/)?show\\/[A-Za-z0-9]{22}\\/?([?#]\\S*)?$"
+        "pattern": "^https:\\/\\/open\\.spotify\\.com\\/(intl-[a-z]{2}(-[a-z]{2})?\\/)?show\\/[A-Za-z0-9]{22}\\/?([?#]\\S*)?$|^(spotify:show:)?[A-Za-z0-9]{22}$"
       },
       {
         "name": "offset",
@@ -4019,9 +4485,9 @@ export const endpoints: Endpoint[] = [
       {
         "name": "url",
         "required": true,
-        "description": "A Spotify playlist link like https://open.spotify.com/playlist/<id>.",
+        "description": "A Spotify playlist link like https://open.spotify.com/playlist/<id>. The id alone or spotify:playlist:<id> works too.",
         "maxLength": 2000,
-        "pattern": "^https:\\/\\/open\\.spotify\\.com\\/(intl-[a-z]{2}(-[a-z]{2})?\\/)?playlist\\/[A-Za-z0-9]{22}\\/?([?#]\\S*)?$"
+        "pattern": "^https:\\/\\/open\\.spotify\\.com\\/(intl-[a-z]{2}(-[a-z]{2})?\\/)?playlist\\/[A-Za-z0-9]{22}\\/?([?#]\\S*)?$|^(spotify:playlist:)?[A-Za-z0-9]{22}$"
       },
       {
         "name": "offset",
@@ -4043,9 +4509,9 @@ export const endpoints: Endpoint[] = [
       {
         "name": "url",
         "required": true,
-        "description": "A Spotify show link like https://open.spotify.com/show/<id>.",
+        "description": "A Spotify show link like https://open.spotify.com/show/<id>. The id alone or spotify:show:<id> works too.",
         "maxLength": 2000,
-        "pattern": "^https:\\/\\/open\\.spotify\\.com\\/(intl-[a-z]{2}(-[a-z]{2})?\\/)?show\\/[A-Za-z0-9]{22}\\/?([?#]\\S*)?$"
+        "pattern": "^https:\\/\\/open\\.spotify\\.com\\/(intl-[a-z]{2}(-[a-z]{2})?\\/)?show\\/[A-Za-z0-9]{22}\\/?([?#]\\S*)?$|^(spotify:show:)?[A-Za-z0-9]{22}$"
       }
     ]
   },
@@ -4091,9 +4557,9 @@ export const endpoints: Endpoint[] = [
       {
         "name": "url",
         "required": true,
-        "description": "A Spotify track link like https://open.spotify.com/track/<id>.",
+        "description": "A Spotify track link like https://open.spotify.com/track/<id>. The id alone or spotify:track:<id> works too.",
         "maxLength": 2000,
-        "pattern": "^https:\\/\\/open\\.spotify\\.com\\/(intl-[a-z]{2}(-[a-z]{2})?\\/)?track\\/[A-Za-z0-9]{22}\\/?([?#]\\S*)?$"
+        "pattern": "^https:\\/\\/open\\.spotify\\.com\\/(intl-[a-z]{2}(-[a-z]{2})?\\/)?track\\/[A-Za-z0-9]{22}\\/?([?#]\\S*)?$|^(spotify:track:)?[A-Za-z0-9]{22}$"
       }
     ]
   },
@@ -4136,7 +4602,7 @@ export const endpoints: Endpoint[] = [
     "path": "/telegram/posts",
     "group": "telegram",
     "title": "Telegram Posts API",
-    "description": "A public channel's newest posts, 20 per page, with text, date, views, media and link preview. Views are the rounded figure Telegram shows (like \"2.49M\"), and views_text holds that text. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits.",
+    "description": "A public channel's newest posts, 20 per page, with text, date, views, media and link preview. Views are the rounded figure Telegram shows (like \"2.49M\"), and views_text holds that text. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. A video has a thumbnail; its url is null when Telegram shows no file for it. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits.",
     "credits": 10,
     "params": [
       {
@@ -4553,6 +5019,44 @@ export const endpoints: Endpoint[] = [
     ]
   },
   {
+    "name": "tiktok_search_videos",
+    "path": "/tiktok/search/videos",
+    "group": "tiktok",
+    "title": "TikTok Video Search API",
+    "description": "TikTok videos for a keyword, as TikTok's discover page shows them: id, link, description, time, hashtags, ad and AI-generated flags, views, likes, comments, shares and saves, author with followers, cover, length and music. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each keyword has about 80 to 90 videos in all; next_cursor is null on the last page. Only keywords with a TikTok discover page have videos. For a query without one, the closest of TikTok's search suggestions is used and named in matched_keyword; when none matches, videos is empty. Each page is one call, charged separately.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Search words, up to 100 characters.",
+        "maxLength": 100,
+        "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f]+$"
+      },
+      {
+        "name": "country",
+        "required": false,
+        "description": "Two-letter code of the country to search in. Defaults to US.",
+        "maxLength": 2,
+        "pattern": "^[A-Za-z]{2}$"
+      },
+      {
+        "name": "limit",
+        "required": false,
+        "description": "Videos per page, 1 to 100. Defaults to 30.",
+        "maxLength": null,
+        "pattern": null
+      },
+      {
+        "name": "cursor",
+        "required": false,
+        "description": "The next_cursor from the previous page.",
+        "maxLength": 1200,
+        "pattern": "^[A-Za-z0-9_-]{1,1200}$"
+      }
+    ]
+  },
+  {
     "name": "tiktok_transcript",
     "path": "/tiktok/transcript",
     "group": "tiktok",
@@ -4583,6 +5087,71 @@ export const endpoints: Endpoint[] = [
         "description": "TikTok username. Type a username with or without the @, or paste a profile or video link. Short links from the app work too.",
         "maxLength": 300,
         "pattern": null
+      }
+    ]
+  },
+  {
+    "name": "truth_social_post",
+    "path": "/truthsocial/post",
+    "group": "truth_social",
+    "title": "Truth Social Post API",
+    "description": "One Truth Social post: text, time, author, replies, reposts, likes, media, link card and the post it reposts or quotes. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A deleted or unknown post is a 404, which is not charged. Fetched through US residential exits on our side. When Truth Social blocks every exit we try, the answer is a 502 UPSTREAM_ERROR, which is not charged.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "url",
+        "required": true,
+        "description": "A Truth Social post link like https://truthsocial.com/@<user>/<id>, or the post id.",
+        "maxLength": 300,
+        "pattern": "^(\\d{6,25}|https:\\/\\/([wW][wW][wW]\\.)?[tT][rR][uU][tT][hH][sS][oO][cC][iI][aA][lL]\\.[cC][oO][mM]\\/(@[A-Za-z0-9_]{1,30}\\/(posts\\/)?|users\\/[A-Za-z0-9_]{1,30}\\/statuses\\/)\\d{6,25}\\/?([?#]\\S*)?)$"
+      }
+    ]
+  },
+  {
+    "name": "truth_social_posts",
+    "path": "/truthsocial/posts",
+    "group": "truth_social",
+    "title": "Truth Social Posts API",
+    "description": "A Truth Social account's posts, 20 a page, newest first, with text, time, replies, reposts, likes, media, link card, and the post it reposts or quotes, plus the profile. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. A repost's text starts with RT; the original post is under reblog_of or quote_of. An unknown account is a 404, which is not charged. Fetched through US residential exits on our side. When Truth Social blocks every exit we try, the answer is a 502 UPSTREAM_ERROR, which is not charged.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "username",
+        "required": true,
+        "description": "A Truth Social username like realDonaldTrump (a leading @ is fine), or a truthsocial.com profile link.",
+        "maxLength": 200,
+        "pattern": "^(@?[A-Za-z0-9_]{1,30}|https:\\/\\/([wW][wW][wW]\\.)?[tT][rR][uU][tT][hH][sS][oO][cC][iI][aA][lL]\\.[cC][oO][mM]\\/@?[A-Za-z0-9_]{1,30}([/?#]\\S*)?)$"
+      },
+      {
+        "name": "max_id",
+        "required": false,
+        "description": "The next_max_id from the previous page.",
+        "maxLength": 25,
+        "pattern": "^\\d{6,25}$"
+      },
+      {
+        "name": "include_replies",
+        "required": false,
+        "description": "true to include the account's replies to others. Defaults to false.",
+        "maxLength": null,
+        "pattern": null
+      }
+    ]
+  },
+  {
+    "name": "truth_social_profile",
+    "path": "/truthsocial/profile",
+    "group": "truth_social",
+    "title": "Truth Social Profile API",
+    "description": "A public Truth Social profile: name, bio, website, avatar, header, verified flag, followers, following, post count, join date and last post date. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). An unknown account is a 404, which is not charged. Fetched through US residential exits on our side. When Truth Social blocks every exit we try, the answer is a 502 UPSTREAM_ERROR, which is not charged.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "username",
+        "required": true,
+        "description": "A Truth Social username like realDonaldTrump (a leading @ is fine), or a truthsocial.com profile link.",
+        "maxLength": 200,
+        "pattern": "^(@?[A-Za-z0-9_]{1,30}|https:\\/\\/([wW][wW][wW]\\.)?[tT][rR][uU][tT][hH][sS][oO][cC][iI][aA][lL]\\.[cC][oO][mM]\\/@?[A-Za-z0-9_]{1,30}([/?#]\\S*)?)$"
       }
     ]
   },
@@ -4666,7 +5235,7 @@ export const endpoints: Endpoint[] = [
     "path": "/twitter/profile",
     "group": "x_twitter",
     "title": "X (Twitter) Profile API",
-    "description": "A public X account: name, bio, location, website, avatar, banner, follower, following, post, like and media counts, verified and private flags, join date and pinned post ids. No X account needed. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send username or url. An unknown or suspended account is a 404.",
+    "description": "A public X account: name, bio, location, website, avatar, banner, follower, following, post, like and media counts, verified and private flags, join date and pinned post ids. No X account needed. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send username or url. An unknown, suspended or age-restricted account is a 404.",
     "credits": 10,
     "params": [
       {
@@ -4681,7 +5250,7 @@ export const endpoints: Endpoint[] = [
         "required": false,
         "description": "Instead of username: an x.com or twitter.com profile link.",
         "maxLength": 300,
-        "pattern": "^https?:\\/\\/(www\\.|mobile\\.)?(x|twitter)\\.com\\/@?[A-Za-z0-9_]{1,15}([/?#]\\S*)?$"
+        "pattern": "^https?:\\/\\/(www\\.|mobile\\.)?(x|twitter)\\.com\\/(?!@?([iI]|[hH][oO][mM][eE]|[eE][xX][pP][lL][oO][rR][eE]|[sS][eE][aA][rR][cC][hH]|[nN][oO][tT][iI][fF][iI][cC][aA][tT][iI][oO][nN][sS]|[mM][eE][sS][sS][aA][gG][eE][sS]|[sS][eE][tT][tT][iI][nN][gG][sS]|[cC][oO][mM][pP][oO][sS][eE]|[iI][nN][tT][eE][nN][tT]|[sS][hH][aA][rR][eE]|[hH][aA][sS][hH][tT][aA][gG]|[lL][oO][gG][iI][nN]|[lL][oO][gG][oO][uU][tT]|[sS][iI][gG][nN][uU][pP]|[tT][oO][sS]|[pP][rR][iI][vV][aA][cC][yY]|[aA][bB][oO][uU][tT]|[dD][oO][wW][nN][lL][oO][aA][dD]|[jJ][oO][bB][sS]|[aA][cC][cC][oO][uU][nN][tT]|[lL][iI][sS][tT][sS]|[cC][oO][mM][mM][uU][nN][iI][tT][iI][eE][sS]|[bB][oO][oO][kK][mM][aA][rR][kK][sS]|[hH][eE][lL][pP]|[pP][lL][aA][cC][eE][sS]|[tT][oO][pP][iI][cC][sS]|[oO][aA][uU][tT][hH]|[rR][uU][lL][eE][sS]|[sS][pP][aA][cC][eE][sS]|[fF][oO][lL][lL][oO][wW][eE][rR]_[rR][eE][qQ][uU][eE][sS][tT][sS]|[kK][eE][yY][bB][oO][aA][rR][dD]_[sS][hH][oO][rR][tT][cC][uU][tT][sS]|[dD][iI][sS][pP][lL][aA][yY]|[cC][oO][nN][nN][eE][cC][tT]_[pP][eE][oO][pP][lL][eE]|[wW][hH][oO]_[tT][oO]_[fF][oO][lL][lL][oO][wW]|[eE][nN])([/?#]|$))@?[A-Za-z0-9_]{1,15}([/?#]\\S*)?$"
       }
     ]
   },
@@ -4729,7 +5298,7 @@ export const endpoints: Endpoint[] = [
         "required": false,
         "description": "Instead of username: an x.com or twitter.com profile link.",
         "maxLength": 300,
-        "pattern": "^https?:\\/\\/(www\\.|mobile\\.)?(x|twitter)\\.com\\/@?[A-Za-z0-9_]{1,15}([/?#]\\S*)?$"
+        "pattern": "^https?:\\/\\/(www\\.|mobile\\.)?(x|twitter)\\.com\\/(?!@?([iI]|[hH][oO][mM][eE]|[eE][xX][pP][lL][oO][rR][eE]|[sS][eE][aA][rR][cC][hH]|[nN][oO][tT][iI][fF][iI][cC][aA][tT][iI][oO][nN][sS]|[mM][eE][sS][sS][aA][gG][eE][sS]|[sS][eE][tT][tT][iI][nN][gG][sS]|[cC][oO][mM][pP][oO][sS][eE]|[iI][nN][tT][eE][nN][tT]|[sS][hH][aA][rR][eE]|[hH][aA][sS][hH][tT][aA][gG]|[lL][oO][gG][iI][nN]|[lL][oO][gG][oO][uU][tT]|[sS][iI][gG][nN][uU][pP]|[tT][oO][sS]|[pP][rR][iI][vV][aA][cC][yY]|[aA][bB][oO][uU][tT]|[dD][oO][wW][nN][lL][oO][aA][dD]|[jJ][oO][bB][sS]|[aA][cC][cC][oO][uU][nN][tT]|[lL][iI][sS][tT][sS]|[cC][oO][mM][mM][uU][nN][iI][tT][iI][eE][sS]|[bB][oO][oO][kK][mM][aA][rR][kK][sS]|[hH][eE][lL][pP]|[pP][lL][aA][cC][eE][sS]|[tT][oO][pP][iI][cC][sS]|[oO][aA][uU][tT][hH]|[rR][uU][lL][eE][sS]|[sS][pP][aA][cC][eE][sS]|[fF][oO][lL][lL][oO][wW][eE][rR]_[rR][eE][qQ][uU][eE][sS][tT][sS]|[kK][eE][yY][bB][oO][aA][rR][dD]_[sS][hH][oO][rR][tT][cC][uU][tT][sS]|[dD][iI][sS][pP][lL][aA][yY]|[cC][oO][nN][nN][eE][cC][tT]_[pP][eE][oO][pP][lL][eE]|[wW][hH][oO]_[tT][oO]_[fF][oO][lL][lL][oO][wW]|[eE][nN])([/?#]|$))@?[A-Za-z0-9_]{1,15}([/?#]\\S*)?$"
       },
       {
         "name": "limit",
