@@ -103,13 +103,13 @@ By default the server offers every tool. Some apps look tools up when they need 
 
 | `SCRAPINGRABBIT_TOOLS` | What loads | Size of the definitions |
 | --- | --- | --- |
-| not set, or `all` | every tool | 194 tools, about 49,500 tokens |
-| `tiktok` | one group | 16 tools, about 4,300 tokens |
-| `tiktok,youtube,google_maps_business_search` | groups and single tools together | 38 tools, about 9,000 tokens |
+| not set, or `all` | every tool | 239 tools, about 66,000 tokens |
+| `tiktok` | one group | 17 tools, about 5,300 tokens |
+| `tiktok,youtube,google_maps_business_search` | groups and single tools together | 39 tools, about 10,200 tokens |
 | `search` | three tools that reach every endpoint: `find_endpoints`, `describe_endpoint` and `call_endpoint` | about 500 tokens |
-| `search,tiktok` | the TikTok tools, and search for the rest | 19 tools, about 4,800 tokens |
+| `search,tiktok` | the TikTok tools, and search for the rest | 20 tools, about 5,900 tokens |
 
-Measured with version 0.8.0 on December 23, 2026 (`o200k_base` tokens). Your app's model may count differently.
+Measured with version 0.11.0 on December 30, 2026 (`o200k_base` tokens). Your app's model may count differently.
 
 A group is a platform, such as `youtube`, `instagram`, `x_twitter`, `google`, `amazon`, `linkedin` or `seo`. With a name it does not know, the server does not start, and its error lists all groups. New endpoints of a group load on their own with the next version. With `search`, a call takes two free steps more: the agent looks up the endpoint and its parameters first.
 
